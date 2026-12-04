@@ -107,22 +107,39 @@ html.dotc,html.dotc *{cursor:none!important}
 .footer .links a{display:inline-flex;align-items:center}
 .footer .info{font-size:14px;white-space:pre-wrap}
 
-/* ---------- Project viewer ---------- */
+/* ---------- Project viewer (after contentformcontext.com project pages):
+   centred title, one big photo, one centred text block, then photos stacked edge to edge (one wide, or two side by side) ---------- */
 .viewer{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
 .viewer.open{display:block}
-.vbar{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.95);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:8px var(--pad);border-bottom:1px solid var(--line-soft)}
-.vbar .info{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
-.vbar .name{font-size:16px;font-weight:600}
-.vbar .sub{color:var(--mute)}
-.close{background:none;border:1px solid var(--ink);border-radius:999px;padding:0 18px;height:44px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
-.close:hover{background:var(--ink);color:#fff}
-.pages{max-width:1600px;margin:0 auto;padding:0 clamp(0px,2vw,40px);display:flex;flex-direction:column}
-.pages img{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#EEE}
-.nextwrap{max-width:1600px;margin:0 auto;padding:0 var(--pad)}
-.nextp{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:56px 0 72px;border-top:1px solid var(--ink)}
+.vbar{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px;padding:0 var(--pad)}
+.vbar .name{font-size:13px;text-transform:uppercase;color:var(--mute)}
+.close{all:unset;cursor:pointer;font-size:13px;text-transform:uppercase}
+.close:hover{text-decoration:underline;text-underline-offset:3px}
+.close:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+/* measured on contentformcontext.com/time-flagship at 1512px: title 30/34 at 190px from the top, photo 100px below,
+   photos 60px from the sides, text 15/26 grey in an 800px column, 120px above the text and 150px below */
+.viewer{--vside:60px}
+.vTitle{margin:0;padding:126px var(--vside) 120px;text-align:center;font-size:30px;font-weight:400;line-height:34px;text-transform:uppercase;color:var(--ink-strong)}
+.vWide{padding:0 var(--vside)}
+.vWide img{display:block;width:100%;height:auto;background:#EEE}
+#vHero img{aspect-ratio:16/9;object-fit:cover}
+.vInfo,.vEnd{box-sizing:content-box;max-width:800px;margin:0 auto;padding:120px var(--vside) 150px;font-size:15px;line-height:26px;color:var(--ink-strong);word-break:keep-all}
+.vInfo p{margin:0 0 26px}
+.vEnd{font-size:13px;line-height:22px;color:#777}   /* credits: smaller, grey (a little darker than CFC #999) */
+.vEnd p{margin:0 0 19px}
+.vInfo p:last-child,.vEnd p:last-child{margin-bottom:0}
+.vLabel{text-transform:uppercase}
+.vEnd{padding:150px var(--vside) 0}
+.vRows{display:flex;flex-direction:column}
+.vRow{display:grid;grid-template-columns:1fr}
+.vRow.n2{grid-template-columns:repeat(2,1fr)}.vRow.n3{grid-template-columns:repeat(3,1fr)}.vRow.n4{grid-template-columns:repeat(4,1fr)}
+.vRow img{height:100%;object-fit:cover}
+.nextwrap{padding:clamp(80px,8vw,150px) var(--pad) 0}
+.nextp{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:40px 0 72px;border-top:1px solid #E0E0E0;text-align:center}
 .nextp:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.nextp small{display:block;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:8px;font-size:13px}
-.nextp span{font-size:28px}
+.nextp small{display:block;text-transform:uppercase;color:var(--mute);margin-bottom:8px;font-size:13px}
+.nextp span{font-size:clamp(18px,1.25vw,24px)}
+@media (max-width:760px){.viewer{--vside:16px}.vTitle{padding:48px var(--vside) 40px;font-size:22px;line-height:26px}.vInfo{padding:64px var(--vside) 80px}.vEnd{padding-top:80px}.vRow.n3,.vRow.n4{grid-template-columns:repeat(2,1fr)}.vRow.n2{grid-template-columns:1fr}}
 
 @media (max-width:760px){.heroArt{height:64px}
   .wkTop{grid-template-columns:1fr}.slide{flex-basis:72vw}}
@@ -169,11 +186,12 @@ html.dotc,html.dotc *{cursor:none!important}
 <div class="cur" aria-hidden="true"></div>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Project">
-  <div class="vbar">
-    <div class="info"><span class="name" id="vName"></span><span class="sub" id="vPeriod"></span><span class="sub" id="vCount"></span></div>
-    <button type="button" class="close" id="vClose">Close ✕</button>
-  </div>
-  <div class="pages" id="vPages"></div>
+  <div class="vbar"><span class="name" id="vName"></span><button type="button" class="close" id="vClose">Close ✕</button></div>
+  <h2 class="vTitle" id="vTitle"></h2>
+  <div class="vWide" id="vHero"></div>
+  <div class="vInfo" id="vText"></div>
+  <div class="vWide vRows" id="vRows"></div>
+  <div class="vEnd" id="vCred"></div>
   <div class="nextwrap">
     <button type="button" class="nextp" id="vNext"><small>Next project</small><span id="vNextName"></span></button>
   </div>
@@ -182,10 +200,14 @@ html.dotc,html.dotc *{cursor:none!important}
 <script>
 /* =====================================================================
    PROJECTS — edit everything about the work list here.
-   photos   : big photos shown first in the strip (cropped to fill the tile)
-   pages    : every presentation page, in order (shown whole on grey; all of them in the viewer)
+   photos    : big photos shown first in the strip (cropped to fill the tile); photos[0] is also the big top photo in the viewer
+   pages     : the project's images, in order (strip + viewer)
    stripPages: how many of those pages also appear in the strip
-   period · role: the one line next to the project name
+   overview  : paragraphs next to the title in the viewer
+   credits   : label / value pairs on the right of the overview
+   gallery   : the photos under the text, top to bottom, edge to edge. If left out, all pages are shown one per row.
+               'images/a.jpg'                     one photo, full width
+               ['images/a.jpg', 'images/b.jpg']   two photos side by side (three or four in the list = three or four across)
    ===================================================================== */
 var STRIP_TILES = 3;   // photos shown per project on the main page; the last visible one says VIEW MORE
 function seq(prefix, n) {
@@ -196,13 +218,19 @@ function seq(prefix, n) {
 var PROJECTS = [
   { title: 'THE HANOK HERITAGE', client: 'The Hanok Heritage',
     scope: 'Brand renewal — Package — Print — Digital — SNS', info: 'Branding · Hotel · 2024 – Present', period: '2024 – Present', role: 'Planning & Design',
-    photos: ['images/card-hanok-a.jpg', 'images/card-hanok-b.jpg'], pages: seq('hanok', 19), stripPages: 6 },
+    photos: ['images/card-hanok-a.jpg', 'images/card-hanok-b.jpg'], pages: seq('hanok', 19), stripPages: 6,
+    overview: ['‘더한옥헤리티지’는 대한민국 장인들과 함께 전통 한옥의 가치를 현대적으로 재해석한 프리미엄 호텔 브랜드입니다. 약 102,000평의 국내 최대 부지 위에 프라이빗 한옥 독채와 호텔을 조성해, 시대를 뛰어넘는 휴식을 제안합니다.'],
+    credits: [['Client', 'The Hanok Heritage'], ['Period', '2024 – Present'], ['Role', 'Brand Designer · Planning & Design']] },
   { title: 'KONA I', client: 'KONA I',
     scope: 'Card — SNS — Email — Print — App promotion', info: 'Branding · In-house · 2023 – Present', period: '2023 – Present', role: 'Planning & Design',
-    photos: ['images/card-kona.jpg'], pages: seq('kona', 8), stripPages: 7 },
+    photos: ['images/card-kona.jpg'], pages: seq('kona', 8), stripPages: 7,
+    overview: ['코나아이의 브랜드 아이덴티티를 기반으로 온·오프라인 접점을 잇는 통합 브랜드 디자인을 전개했습니다. 인스타그램 콘텐츠와 이메일, 사내 포스터, 실물 카드까지 브랜드 메시지가 일관되게 전달되도록 시각 자산을 확장했습니다.'],
+    credits: [['Client', 'KONA I'], ['Period', '2023 – Present'], ['Role', 'Brand Designer · Planning & Design']] },
   { title: 'CHARACTER DESIGN', client: 'Buri & Onbit',
     scope: 'Character design — Goods — Emoticon', info: 'Character · Emoticon · Apr. 2023', period: 'Apr. 2023', role: 'Character Design',
-    photos: ['images/card-buri-a.jpg'], pages: seq('buri', 2), stripPages: 2 }
+    photos: ['images/card-buri-a.jpg'], pages: seq('buri', 2), stripPages: 2,
+    overview: ['포항 국제 불빛축제의 정체성을 담아 불과 빛을 모티프로 캐릭터를 개발하고, 다양한 매체와 굿즈로 확장할 수 있도록 디자인했습니다.'],
+    credits: [['Project', 'Buri & Onbit'], ['Period', 'Apr. 2023 · 1 Week'], ['Role', 'Planning & Design · 100%']] }
 ];
 
 /* ---------- Works list, thumbnail strips, full-screen viewer ---------- */
@@ -270,21 +298,40 @@ var PROJECTS = [
     slides.forEach(function (sl) { sl.addEventListener('click', opener); });
   });
 
+  function img(src, alt) { var m = el('img'); m.src = src; m.alt = alt; m.loading = 'lazy'; return m; }
+
   function open(i, from) {
     current = i;
     if (from) lastOpener = from;
     var p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
     document.getElementById('vName').textContent = p.title;
-    document.getElementById('vPeriod').textContent = p.period;
-    document.getElementById('vCount').textContent = p.pages.length + ' pages';
+    document.getElementById('vTitle').textContent = p.title;
     document.getElementById('vNextName').textContent = next.title + ' →';
     viewer.setAttribute('aria-label', p.title);
-    var pages = document.getElementById('vPages');
-    pages.innerHTML = '';
-    p.pages.forEach(function (src, k) {
-      var img = el('img'); img.src = src; img.loading = 'lazy'; img.alt = p.title + ' — page ' + (k + 1);
-      pages.appendChild(img);
+
+    var hero = document.getElementById('vHero'); hero.innerHTML = '';
+    hero.appendChild(img(p.photos[0], p.title));
+
+    // text under the big photo: OVERVIEW, then the paragraphs
+    var text = document.getElementById('vText'); text.innerHTML = '';
+    text.appendChild(el('p', 'vLabel', p.overviewLabel || 'Overview'));
+    (p.overview || []).forEach(function (t) { var para = el('p', null, t); para.lang = 'ko'; text.appendChild(para); });
+
+    // credits after the last photo, one per line, groups split by a dash
+    var cred = document.getElementById('vCred'); cred.innerHTML = '';
+    cred.appendChild(el('p', 'vLabel', p.title));
+    (p.credits || []).forEach(function (c) { cred.appendChild(el('p', null, c[0] + ': ' + c[1])); });
+    cred.appendChild(el('p', null, '-'));
+    cred.appendChild(el('p', null, 'Scope: ' + p.scope.split(' — ').join(', ')));
+
+    var rowsBox = document.getElementById('vRows'); rowsBox.innerHTML = '';
+    (p.gallery || p.pages).forEach(function (r) {
+      var row = el('div', 'vRow');
+      if (Array.isArray(r)) { row.classList.add('n' + r.length); r.forEach(function (src) { row.appendChild(img(src, p.title)); }); }
+      else row.appendChild(img(r, p.title));
+      rowsBox.appendChild(row);
     });
+
     viewer.classList.add('open');
     viewer.scrollTop = 0;
     document.body.classList.add('lock');

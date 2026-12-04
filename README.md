@@ -23,7 +23,13 @@ portfolio-site/
    - 51px 아래에 773×435(1920 기준) 가로 썸네일 3장 (5px 간격, 화면 오른쪽 끝까지). **옆으로 넘어가지 않음** — 더 보려면 눌러서 전체 뷰어로 들어가야 함 (장수는 STRIP_TILES)
    - 오른쪽 끝에 잘린 사진만 살짝 어둡게(32%) + 왼쪽 아래 흰 글씨 "VIEW MORE →"
    - 프로젝트 사이 연회색(#E0E0E0) 구분선: 띠 100px 아래, 왼쪽 여백에서 화면 오른쪽 끝까지 (마지막 프로젝트 아래에도 있음)
-   - 이름·링크·썸네일 어느 것을 눌러도 **전체 화면 뷰어**가 열림 → 그 프로젝트 페이지 전부를 세로로 스크롤, 맨 아래 NEXT PROJECT →
+   - 이름·썸네일 어느 것을 눌러도 **프로젝트 뷰어**가 열림 (contentformcontext.com 프로젝트 페이지 참고)
+     - 가운데 프로젝트명 → 큰 사진(photos 첫 장) → OVERVIEW 소개글(overview)
+     - 크기·간격은 contentformcontext.com/time-flagship을 1512 화면에서 잰 그대로: 제목 30/34px, 큰 사진 16:9 · 좌우 60px, 소개글 15/26px 블랙 · 크레딧 13/22px 회색 #777 · 800px 칸, 사진→글 120px, 글→사진 150px, 사진 사이 간격 0
+     - 사진이 다 끝난 뒤 맨 아래에 크레딧: 프로젝트명 / Client·Period·Role(credits) / - / Scope (time-flagship 페이지 참고)
+     - 그 아래 사진들을 간격 없이 꽉 채워 이어 붙임(gallery): 'images/a.jpg' 는 한 장, ['a.jpg','b.jpg'] 는 두 장 나란히
+     - gallery를 안 적으면 pages 사진이 한 장씩 차례로 나옴
+     - 사진에는 글자를 넣지 않고(사진만), 설명은 PROJECTS의 overview·credits에 적기. 맨 아래 NEXT PROJECT →
 5. **ABOUT •** (about.html, 별도 페이지) — 소개 문장(영문·국문) / PROJECTS 목록(기간·이름·분야) / CAPABILITIES / CONTACT.
    PROJECTS 목록과 CAPABILITIES는 `PROJECTS`에서 자동으로 만들어져요(분야는 info의 앞 두 칸, 역량은 scope를 — 로 나눈 것).
    헤더의 ABOUT을 누르면 이 페이지로 이동. 메인 페이지에는 About 섹션 없음. Figma 시안: "Portfolio Site — About" 파일.
@@ -62,3 +68,8 @@ portfolio-site/
 - Character design 띠/카드에 넣을 두 번째 사진 (Figma 카드의 회색 칸)
 - 캐릭터 프로젝트의 실제 CLIENT 표기 (지금은 캐릭터 이름 Buri & Onbit)
 - About 소개 문구(국문)는 임시 문장 — 본인 문장으로 바꾸기
+
+## 저장 (GitHub, 공개)
+- 저장소: https://github.com/jini126/portfolio-site (공개 — 링크가 있으면 누구나 볼 수 있음)
+- GitHub Desktop으로 관리: 파일을 고치면 왼쪽 Changes에 바뀐 파일이 뜸 → 아래 Summary에 한 줄 메모 → **Commit to main** → 위쪽 **Push origin**
+- 예전 버전 보기: History 탭. 사진은 images 폴더에 넣고 똑같이 Commit → Push
