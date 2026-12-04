@@ -15,8 +15,8 @@ portfolio-site/
 ```
 
 ## 페이지 구성 (위에서부터)
-1. **헤더** (design-seoul.com과 같은 배치, 메인·About 공통) — 높이 88px, 선 없음, 위에 고정 안 됨. 왼쪽 로고 Hyo Jin Park (Bold 22px) / 화면 28% 위치에 ABOUT · CONTACT / 오른쪽 EMAIL. 휴대폰은 로고 + 메뉴만.
-2. **상단 여백** (index.html의 class="heroArt") — 표지 없이 깔끔하게 (order.design 참고). 헤더 아래 흰 여백 12.5vw(1512 → 189px, 최소 96 최대 240), 휴대폰 64px. 그래픽 시안은 dot-options.html (적용 안 함).
+1. **헤더** (design-seoul.com과 같은 배치, 메인·About 공통) — 높이 88px, 선 없음, 위에 고정 안 됨. 왼쪽 로고 HYO JIN PARK (Bold 15px, 대문자, 자간 넓게 · 휴대폰 13px, 위 그래픽에 나온 글자에 밑줄) / 화면 28% 위치에 ABOUT · CONTACT / 오른쪽 EMAIL. 휴대폰은 로고 + 메뉴만.
+2. **상단 점 글자** (index.html의 class="heroArt") — 이름 글자(H·Y·O·J·I·N·P·A·R·K) 중 하나를 점으로 크게. 새로고침마다 랜덤, 클릭하면 다른 글자. 점이 줄에 매달려 있어 마우스로 건드리면 흔들렸다가 2초쯤 뒤 멈춤. 높이 30vw(최소 260 최대 560). 시안은 type-options.html B.
 3. **SELECTED WORKS (03)** — 아래 검은 선은 좌우 여백 안쪽까지만 (design-seoul 탭 줄과 같음).
 4. **작업물 3개** — Figma "Portfolio Site — Main" 프레임과 같은 구성 (프로젝트마다 위아래 100px)
    - 13px 굵은 프로젝트명 / 밑줄 친 회색 태그만 (기간·역할 줄은 뺌)(scope를 — 로 나눈 것, order.design 참고). VIEW PROJECT 링크 없음
@@ -51,8 +51,8 @@ portfolio-site/
 ## 디자인 규칙 (지금까지 정한 것)
 - 흰 바탕, 글자색 #2E2E2E, 글꼴: 영문 Switzer(Fontshare, 상업·웹 무료, 인터넷으로 불러옴) + 한글 Pretendard(fonts 폴더). 인터넷이 없으면 영문도 Pretendard로 보임. 장식 없이 얇은 선과 여백 위주.
 - 페이지 좌우 여백은 하나의 기준: 50px, 휴대폰은 16px (`--pad`, design-seoul.com과 같음). 헤더·표지·작업물·푸터 모두 같은 기준.
-- 상단은 에이전시처럼: 헤더 + 비워 둔 그래픽 자리 + 작업 목록. 원래 포트폴리오 표지 두 줄은 뺌 (이전 버전은 Claude 작업 폴더에 백업).
-- **점(●)이 심볼**: 마우스 커서는 20px 주황 점(#FF7C3A, yeongkyu-yoo.com 참고) — 누를 수 있는 것(링크·버튼·사진) 위에선 1.4배로 살짝만 커짐. 마우스 쓰는 기기만, 터치는 그대로. 커서 말고 페이지 안의 점은 블랙.
+- 상단은 에이전시처럼: 헤더 + 점 글자 그래픽 + 작업 목록. 원래 포트폴리오 표지 두 줄은 뺌 (이전 버전은 Claude 작업 폴더에 백업).
+- **점(●)이 심볼**: 페이지 안의 점은 블랙. 마우스 커서는 기본 커서 그대로(커스텀 점 커서 없음).
   - 이유: 더한옥(초록) / 코나아이(블랙·레드) / 캐릭터(빨강·노랑) 어디와도 어울리고, 포트폴리오에서 색은 작업물이 담당하도록.
 - 상단은 움직이지 않음. 작업물 움직임 시안: works-options.html (적용 안 함).
 - 작업물: 메인은 썸네일 + 가로 띠로 훑어보기, 깊게 보는 건 전체 화면 뷰어. (프로젝트가 3개라 필터 탭은 쓰지 않음)
@@ -68,6 +68,8 @@ portfolio-site/
 - Character design 띠/카드에 넣을 두 번째 사진 (Figma 카드의 회색 칸)
 - 캐릭터 프로젝트의 실제 CLIENT 표기 (지금은 캐릭터 이름 Buri & Onbit)
 - About 소개 문구(국문)는 임시 문장 — 본인 문장으로 바꾸기
+
+- **사진은 지금 회색 면(#EEE)으로만 보임**: index.html의 `var SHOW_PHOTOS = false;`를 `true`로 바꾸면 사진이 다시 나옴 (images 폴더·PROJECTS 데이터는 그대로).
 
 ## 저장 (GitHub, 공개)
 - 저장소: https://github.com/jini126/portfolio-site (공개 — 링크가 있으면 누구나 볼 수 있음)

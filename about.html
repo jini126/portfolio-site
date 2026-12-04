@@ -32,14 +32,15 @@ button{font:inherit;color:inherit}
 /* ---------- Header ---------- */
 .header{position:relative;z-index:10;display:grid;grid-template-columns:calc(28vw - var(--pad)) minmax(0,1fr) auto;align-items:center;height:88px;padding:0 var(--pad)}   /* after design-seoul.com: logo / nav at 28% / links on the right, no line */
 .header a{display:inline-flex;align-items:center}
-.logo{align-items:baseline!important;gap:6px;font-size:22px;line-height:1;letter-spacing:-.01em;color:var(--ink-strong)}
+.logo{align-items:baseline!important;gap:6px;font-size:15px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-strong)}
+.logo u{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}   /* the letter shown in the top graphic */
 .logo:hover{text-decoration:none}
 .logo b,.logo span{font-weight:700}
 .logo small{align-self:flex-end;margin-left:12px;font-size:8px;font-weight:600;letter-spacing:.06em}
 .nav,.hlinks{display:flex;align-items:center;font-size:14px;text-transform:uppercase}
 .nav{gap:8px}.nav i{font-style:normal;line-height:1;transform:translateY(-3px)}
 .hlinks{gap:18px}
-@media (max-width:760px){.header{grid-template-columns:auto auto;justify-content:space-between;height:64px}.logo{font-size:19px}.logo small{display:none}.hlinks{display:none}}
+@media (max-width:760px){.header{grid-template-columns:auto auto;justify-content:space-between;height:64px}.logo{font-size:13px}.logo small{display:none}.hlinks{display:none}}
 
 /* ---------- Hero: 1920x1080 cover scaled with container units (1px = 100/1920 cqw) ---------- */
 .hero{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:var(--bg)}

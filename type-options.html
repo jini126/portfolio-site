@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot type — options (draft)</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,700&display=swap">
+<style>
+/* Draft only (not applied to the site): the empty top area of index.html filled with letters made of black dots.
+   A = dot letters spelling the name; dots step aside from the cursor and spring back (pin 5 look).
+   B = one big letter, a new random one on every reload; each dot hangs on a pivot and swings when the cursor brushes it (pin 6 behaviour). */
+:root{--ink:#2E2E2E;--ink-strong:#111;--mute:#8A8A8A;--pad:50px;--cursor:#111}
+@media (max-width:760px){:root{--pad:16px}}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font:13px/1.6 Switzer,"Apple SD Gothic Neo",sans-serif}
+a{color:inherit;text-decoration:none}
+.header{display:grid;grid-template-columns:calc(28vw - var(--pad)) minmax(0,1fr) auto;align-items:center;height:88px;padding:0 var(--pad)}
+.logo{font-size:15px;font-weight:700;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-strong)}
+.nav,.hl{display:flex;gap:8px;font-size:14px;text-transform:uppercase}
+@media (max-width:760px){.header{grid-template-columns:auto auto;justify-content:space-between;height:64px}.logo{font-size:13px}.hl{display:none}}
+.art{position:relative;padding:0 var(--pad);touch-action:pan-y}
+.art canvas{display:block;width:100%;height:100%}
+.art.a{height:clamp(150px,16vw,300px)}
+.art.b{height:clamp(260px,30vw,560px)}
+.cap{position:absolute;left:0;right:0;bottom:18px;margin:0;text-align:center;font-size:13px;color:#BDBDBD;display:none;pointer-events:none}
+.art.b .cap{display:none}
+.logo u{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.art.b{cursor:pointer}
+.cap b{font-weight:400;color:#111}
+.works{margin:0 var(--pad);border-bottom:1px solid var(--ink);padding:0 0 12px;display:flex;gap:12px}
+.works span{color:var(--mute)}
+.ghost{height:40vh;margin:40px var(--pad) 0;background:#F2F2F0}
+.sw{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;display:flex;gap:4px;padding:4px;border:1px solid #DDD;border-radius:999px;background:#fff;z-index:5}
+.sw button{all:unset;cursor:pointer;white-space:nowrap;padding:7px 12px;border-radius:999px;font-size:12px;color:var(--mute)}
+.sw button[aria-pressed=true]{background:var(--ink-strong);color:#fff}
+.note{position:fixed;left:var(--pad);bottom:24px;font-size:12px;color:var(--mute);max-width:36ch}
+@media (max-width:760px){.note{display:none}}
+</style>
+</head>
+<body>
+<header class="header">
+  <a class="logo" id="logo" href="index.html">Hyo Jin Park</a>
+  <nav class="nav"><a href="#">About</a><span>·</span><a href="#">Contact</a></nav>
+  <div class="hl"><a href="#">Email</a></div>
+</header>
+<section class="art a" id="art" aria-label="Hyo Jin Park"><canvas id="cv"></canvas><p class="cap" id="cap" aria-hidden="true"></p></section>
+<div class="works">SELECTED WORKS <span>(03)</span></div>
+<div class="ghost" aria-hidden="true"></div>
+
+<p class="note" id="note"></p>
+<div class="sw" role="group" aria-label="Option">
+  <button type="button" data-o="a" aria-pressed="true">A · 점 글자 이름</button>
+  <button type="button" data-o="b" aria-pressed="false">B · 랜덤 한 글자 (흔들림)</button>
+  <button type="button" id="again">B 다른 글자 ↻</button>
+</div>
+
+<script>
+(function () {
+  var art = document.getElementById('art'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var note = document.getElementById('note');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mode = (location.hash === '#b') ? 'b' : 'a';
+  var NAME = 'Hyo Jin Park', LETTERS = 'HYOJINPARK';   // B: only letters from the name, so the letter always means something
+  var letter = LETTERS[Math.floor(Math.random() * LETTERS.length)];   // B: a new letter on every load
+  var dots = [], W = 0, H = 0, dpr = 1;
+  var mouse = { x: -9999, y: -9999, vx: 0, vy: 0, t: 0 };
+
+  // sample a word set in Switzer Bold onto a grid: every grid cell that falls inside a glyph becomes a dot
+  function sample(text, px, gap) {
+    var c = document.createElement('canvas'), g = c.getContext('2d');
+    g.font = '700 ' + px + 'px Switzer';
+    var w = Math.ceil(g.measureText(text).width) + 4, h = Math.ceil(px * 1.1);
+    c.width = w; c.height = h;
+    g.font = '700 ' + px + 'px Switzer'; g.textBaseline = 'alphabetic';
+    g.fillText(text, 2, Math.round(px * 0.92));
+    var data = g.getImageData(0, 0, w, h).data, pts = [], minX = 1e9, minY = 1e9, maxX = 0, maxY = 0;
+    for (var y = gap / 2; y < h; y += gap) for (var x = gap / 2; x < w; x += gap) {
+      if (data[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 140) {
+        pts.push({ x: x, y: y });
+        if (x < minX) minX = x; if (y < minY) minY = y; if (x > maxX) maxX = x; if (y > maxY) maxY = y;
+      }
+    }
+    pts.forEach(function (p) { p.x -= minX; p.y -= minY; });
+    return { pts: pts, w: maxX - minX, h: maxY - minY };
+  }
+
+  function build() {
+    art.className = 'art ' + mode;
+    var r = art.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var pad = parseFloat(getComputedStyle(art).paddingLeft);
+    W = r.width - pad * 2; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    dots = [];
+    if (mode === 'a') {
+      // name in dots, as wide as it fits, sitting on the bottom of the area (left-aligned with the logo)
+      var gapA = W < 600 ? 4 : 7, px = H * 0.95;
+      var s = sample('HYO JIN PARK', px, gapA);
+      var fit = Math.min(W / s.w, (H - 36) / s.h);            // as wide as the page allows, 36px clear above the works line
+      if (fit < 1) { px *= fit * 0.99; s = sample('HYO JIN PARK', px, gapA); }
+      var oy = H - s.h - 36;
+      s.pts.forEach(function (p) {
+        dots.push({ hx: p.x, hy: p.y + oy, x: p.x, y: p.y + oy, vx: 0, vy: 0, r: gapA * 0.34 });
+      });
+      document.getElementById('logo').textContent = NAME;
+      note.textContent = 'A — 점으로 만든 이름. 마우스가 지나가면 점이 비켜났다가 제자리로 돌아와요.';
+    } else {
+      // one big letter, centred; each dot hangs from a pivot above it and swings
+      var gapB = W < 600 ? 14 : 23, pxB = (H - 56) * 1.15;   // a step lighter
+      var sb = sample(letter, pxB, gapB);
+      var ox = (W - sb.w) / 2, oyb = (H - sb.h) / 2 + 8;
+      sb.pts.forEach(function (p) {
+        var L = 30 + Math.random() * 90;
+        dots.push({ px: p.x + ox, py: p.y + oyb - L, L: L, a: 0, w: 0, r: gapB * 0.4, str: Math.random() < 0.08 });
+      });
+      var cap = document.getElementById('logo'); cap.innerHTML = '';
+      var done = false;
+      NAME.split('').forEach(function (ch) {
+        if (!done && ch.toUpperCase() === letter) { var b = document.createElement('u'); b.textContent = ch; cap.appendChild(b); done = true; }
+        else cap.appendChild(document.createTextNode(ch));
+      });
+      note.textContent = 'B — 새로고침할 때마다 이름 글자 중 하나 (지금: ' + letter + '). 점이 줄에 매달려 있어서 마우스로 건드리면 흔들려요.';
+    }
+    if (reduce) draw();
+  }
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    if (mode === 'b') {
+      ctx.strokeStyle = '#E4E4E4'; ctx.lineWidth = 1; ctx.beginPath();
+      dots.forEach(function (d) {
+        if (!d.str) return;
+        ctx.moveTo(d.px, d.py); ctx.lineTo(d.px + d.L * Math.sin(d.a), d.py + d.L * Math.cos(d.a));
+      });
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#111'; ctx.beginPath();
+    dots.forEach(function (d) {
+      var x = mode === 'a' ? d.x : d.px + d.L * Math.sin(d.a);
+      var y = mode === 'a' ? d.y : d.py + d.L * Math.cos(d.a);
+      ctx.moveTo(x + d.r, y); ctx.arc(x, y, d.r, 0, Math.PI * 2);
+    });
+    ctx.fill();
+  }
+
+  function step() {
+    var R = mode === 'a' ? 70 : 60;
+    if (mode === 'a') {
+      dots.forEach(function (d) {
+        var dx = d.x - mouse.x, dy = d.y - mouse.y, dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < R && dist > 0.01) { var f = (1 - dist / R) * 2.2; d.vx += dx / dist * f; d.vy += dy / dist * f; }
+        d.vx += (d.hx - d.x) * 0.06; d.vy += (d.hy - d.y) * 0.06;   // spring home
+        d.vx *= 0.82; d.vy *= 0.82;
+        d.x += d.vx; d.y += d.vy;
+      });
+    } else {
+      dots.forEach(function (d) {
+        var x = d.px + d.L * Math.sin(d.a), y = d.py + d.L * Math.cos(d.a);
+        var dx = x - mouse.x, dy = y - mouse.y, dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < R) d.w += mouse.vx * (1 - dist / R) * 0.0022 / (d.L / 60);   // the cursor's sideways speed pushes it
+        d.w -= (0.78 / d.L) * Math.sin(d.a);                                    // gravity pulls it back under the pivot
+        d.w *= 0.958;
+        d.a += d.w;
+      });
+    }
+    mouse.vx *= 0.8; mouse.vy *= 0.8;
+    draw();
+    requestAnimationFrame(step);
+  }
+
+  art.addEventListener('pointermove', function (e) {
+    var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (mouse.x > -9000) { mouse.vx = x - mouse.x; mouse.vy = y - mouse.y; }
+    mouse.x = x; mouse.y = y;
+  });
+  art.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; mouse.vx = mouse.vy = 0; });
+
+  [].forEach.call(document.querySelectorAll('.sw [data-o]'), function (b) {
+    b.addEventListener('click', function () {
+      mode = b.dataset.o; history.replaceState(null, '', '#' + mode);
+      [].forEach.call(document.querySelectorAll('.sw [data-o]'), function (x) { x.setAttribute('aria-pressed', x === b); });
+      build();
+    });
+  });
+  function another() {
+    var n; do { n = LETTERS[Math.floor(Math.random() * LETTERS.length)]; } while (n === letter);
+    letter = n; mode = 'b'; history.replaceState(null, '', '#b');
+    [].forEach.call(document.querySelectorAll('.sw [data-o]'), function (x) { x.setAttribute('aria-pressed', x.dataset.o === 'b'); });
+    build();
+  }
+  document.getElementById('again').addEventListener('click', another);
+  art.addEventListener('click', function () { if (mode === 'b') another(); });   // click the letter for another one
+  [].forEach.call(document.querySelectorAll('.sw [data-o]'), function (x) { x.setAttribute('aria-pressed', x.dataset.o === mode); });
+
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 150); });
+  document.fonts.load('700 100px Switzer').then(function () {
+    build();
+    if (!reduce) requestAnimationFrame(step);
+  });
+})();
+</script>
+</body>
+</html>

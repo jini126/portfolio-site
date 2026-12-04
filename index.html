@@ -20,7 +20,6 @@
   --tile:#ABABAB;         /* grey behind presentation pages in the strip */
   --tile-light:#F2F2F0;   /* "view all" tile */
   --bg:#FFFFFF;
-  --cursor:#FF7C3A;       /* mouse cursor dot */
   --pad:50px;             /* side margin, same as design-seoul.com (16px on phones) */
 }
 *{box-sizing:border-box}
@@ -34,17 +33,20 @@ button{font:inherit;color:inherit}
 /* ---------- Header ---------- */
 .header{position:relative;z-index:10;display:grid;grid-template-columns:calc(28vw - var(--pad)) minmax(0,1fr) auto;align-items:center;height:88px;padding:0 var(--pad)}   /* after design-seoul.com: logo / nav at 28% / links on the right, no line */
 .header a{display:inline-flex;align-items:center}
-.logo{align-items:baseline!important;gap:6px;font-size:22px;line-height:1;letter-spacing:-.01em;color:var(--ink-strong)}
+.logo{align-items:baseline!important;gap:6px;font-size:15px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-strong)}
+.logo u{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}   /* the letter shown in the top graphic */
 .logo:hover{text-decoration:none}
 .logo b,.logo span{font-weight:700}
 .logo small{align-self:flex-end;margin-left:12px;font-size:8px;font-weight:600;letter-spacing:.06em}
 .nav,.hlinks{display:flex;align-items:center;font-size:14px;text-transform:uppercase}
 .nav{gap:8px}.nav i{font-style:normal;line-height:1;transform:translateY(-3px)}
 .hlinks{gap:18px}
-@media (max-width:760px){.header{grid-template-columns:auto auto;justify-content:space-between;height:64px}.logo{font-size:19px}.logo small{display:none}.hlinks{display:none}}
+@media (max-width:760px){.header{grid-template-columns:auto auto;justify-content:space-between;height:64px}.logo{font-size:13px}.logo small{display:none}.hlinks{display:none}}
 
-/* ---------- Top area: empty for now — a graphic will go here (height = design-seoul's gap between header and tabs) ---------- */
-.heroArt{height:clamp(96px,12.5vw,240px)}   /* clean top like order.design: header, white space, then the works (1512 → 189px) */
+/* ---------- Top area: one big letter from the name, drawn in dots that hang on strings and swing when the mouse brushes them.
+   A new random letter on every load; clicking it shows another. The same letter is underlined in the logo. ---------- */
+.heroArt{position:relative;height:clamp(260px,30vw,560px);padding:0 var(--pad);cursor:pointer;touch-action:pan-y}
+.heroArt canvas{display:block;width:100%;height:100%}
 
 /* ---------- Works ---------- */
 .works-title{margin:0 var(--pad);border-bottom:1px solid var(--ink);padding:0 0 12px;display:flex;gap:12px;align-items:flex-start;font-size:13px;letter-spacing:.01em;line-height:1.2}
@@ -69,6 +71,9 @@ button{font:inherit;color:inherit}
 .stripWrap{position:relative;margin-top:51px}
 .strip{display:flex;gap:5px;overflow:hidden;overflow:clip;padding:0 var(--pad);user-select:none}
 .slide{all:unset;box-sizing:border-box;flex:0 0 40.26vw;min-width:260px;aspect-ratio:773/435;background:var(--tile);overflow:hidden;cursor:pointer}
+.ph{display:block;width:100%;background:#EEE}   /* grey block standing in for a photo */
+.slide .ph{height:100%}
+.vWide .ph{aspect-ratio:16/9}
 .slide img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;transition:transform 900ms cubic-bezier(.2,.7,.2,1)}
 .slide:hover img{transform:scale(1.02)}
 .slide:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
@@ -90,11 +95,6 @@ button{font:inherit;color:inherit}
 .outro p span+span::before{content:" "}
 @media (max-width:760px){.outroEn,.outroKo{width:100%}}
 
-/* ---------- Cursor (after yeongkyu-yoo.com): a 20px orange dot; over anything clickable it grows just a little (1.4x) ---------- */
-html.dotc,html.dotc *{cursor:none!important}
-.cur{position:fixed;left:0;top:0;z-index:100;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--cursor);pointer-events:none;opacity:0;transition:scale 200ms ease,opacity 200ms ease}
-.cur.on{opacity:1}
-.cur.hover{scale:1.4}
 
 /* ---------- Footer bar ---------- */
 .footer{padding:40px var(--pad) 48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 24px;align-items:baseline;font-size:15px;line-height:1.2;letter-spacing:.01em}
@@ -141,7 +141,7 @@ html.dotc,html.dotc *{cursor:none!important}
 .nextp span{font-size:clamp(18px,1.25vw,24px)}
 @media (max-width:760px){.viewer{--vside:16px}.vTitle{padding:48px var(--vside) 40px;font-size:22px;line-height:26px}.vInfo{padding:64px var(--vside) 80px}.vEnd{padding-top:80px}.vRow.n3,.vRow.n4{grid-template-columns:repeat(2,1fr)}.vRow.n2{grid-template-columns:1fr}}
 
-@media (max-width:760px){.heroArt{height:64px}
+@media (max-width:760px){
   .wkTop{grid-template-columns:1fr}.slide{flex-basis:72vw}}
 </style>
 </head>
@@ -153,7 +153,7 @@ html.dotc,html.dotc *{cursor:none!important}
   <div class="hlinks"><a href="mailto:099ca@naver.com">Email</a></div>
 </header>
 
-<section id="top" class="heroArt" aria-label="Intro"><!-- graphic goes here --></section>
+<section id="top" class="heroArt" aria-label="Hyo Jin Park"><canvas id="dotArt"></canvas></section>
 
 <section id="works" aria-label="Selected works">
   <div class="works-title"><h2>SELECTED WORKS</h2><span id="workCount"></span></div>
@@ -183,7 +183,6 @@ html.dotc,html.dotc *{cursor:none!important}
   <span class="info">N. PARK HYO JIN   R. BRAND DESIGNER   E. 099ca@naver.com</span>
 </footer>
 
-<div class="cur" aria-hidden="true"></div>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Project">
   <div class="vbar"><span class="name" id="vName"></span><button type="button" class="close" id="vClose">Close ✕</button></div>
@@ -209,6 +208,7 @@ html.dotc,html.dotc *{cursor:none!important}
                'images/a.jpg'                     one photo, full width
                ['images/a.jpg', 'images/b.jpg']   two photos side by side (three or four in the list = three or four across)
    ===================================================================== */
+var SHOW_PHOTOS = false;   // false = grey blocks instead of the photos (set to true to show the images again)
 var STRIP_TILES = 3;   // photos shown per project on the main page; the last visible one says VIEW MORE
 function seq(prefix, n) {
   var out = [];
@@ -267,7 +267,9 @@ var PROJECTS = [
     tiles.forEach(function (t, k) {
       var s = el('button', 'slide'); s.type = 'button';
       s.setAttribute('aria-label', 'Open ' + p.client + ' — image ' + (k + 1));
-      var img = el('img'); img.src = t.src; img.alt = ''; img.loading = 'lazy'; img.draggable = false; img.style.objectFit = t.fit;
+      var img;
+      if (SHOW_PHOTOS) { img = el('img'); img.src = t.src; img.alt = ''; img.loading = 'lazy'; img.draggable = false; img.style.objectFit = t.fit; }
+      else img = el('span', 'ph');
       var tag = el('span', 'vmTag'); tag.setAttribute('aria-hidden', 'true');
       tag.appendChild(el('span', null, 'VIEW MORE')); tag.appendChild(el('span', null, '→'));
       s.appendChild(img); s.appendChild(tag); strip.appendChild(s);
@@ -298,7 +300,10 @@ var PROJECTS = [
     slides.forEach(function (sl) { sl.addEventListener('click', opener); });
   });
 
-  function img(src, alt) { var m = el('img'); m.src = src; m.alt = alt; m.loading = 'lazy'; return m; }
+  function img(src, alt) {
+    if (!SHOW_PHOTOS) return el('div', 'ph');
+    var m = el('img'); m.src = src; m.alt = alt; m.loading = 'lazy'; return m;
+  }
 
   function open(i, from) {
     current = i;
@@ -346,18 +351,110 @@ var PROJECTS = [
   document.getElementById('vNext').addEventListener('click', function () { open((current + 1) % PROJECTS.length); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && viewer.classList.contains('open')) close(); });
 })();
-
-/* ---------- Dot cursor: follows the mouse directly; slightly bigger over links, buttons and photos ---------- */
+</script>
+<script>
+/* ---------- Top graphic: a random letter of the name in dots on strings (settled in type-options.html, option B) ---------- */
 (function () {
-  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  var cur = document.querySelector('.cur');
-  document.documentElement.classList.add('dotc');
-  document.addEventListener('mousemove', function (e) {
-    cur.style.translate = e.clientX + 'px ' + e.clientY + 'px';   // separate from scale, so growing never moves the dot
-    cur.classList.add('on');
-    cur.classList.toggle('hover', !!(e.target.closest && e.target.closest('a,button')));
+  var art = document.querySelector('.heroArt'), cv = document.getElementById('dotArt');
+  if (!art || !cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d'), logo = document.querySelector('.logo span');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NAME = 'Hyo Jin Park', LETTERS = 'HYOJINPARK';
+  var letter = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+  var dots = [], W = 0, H = 0, dpr = 1, mouse = { x: -9999, y: -9999, vx: 0 };
+
+  // draw the letter in Switzer Bold off-screen; every grid cell inside the glyph becomes a dot
+  function sample(text, px, gap) {
+    var c = document.createElement('canvas'), g = c.getContext('2d');
+    g.font = '700 ' + px + 'px Switzer';
+    var w = Math.ceil(g.measureText(text).width) + 4, h = Math.ceil(px * 1.1);
+    c.width = w; c.height = h;
+    g.font = '700 ' + px + 'px Switzer';
+    g.fillText(text, 2, Math.round(px * 0.92));
+    var data = g.getImageData(0, 0, w, h).data, pts = [], minX = 1e9, minY = 1e9, maxX = 0, maxY = 0;
+    for (var y = gap / 2; y < h; y += gap) for (var x = gap / 2; x < w; x += gap) {
+      if (data[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 140) {
+        pts.push({ x: x, y: y });
+        if (x < minX) minX = x; if (y < minY) minY = y; if (x > maxX) maxX = x; if (y > maxY) maxY = y;
+      }
+    }
+    pts.forEach(function (p) { p.x -= minX; p.y -= minY; });
+    return { pts: pts, w: maxX - minX, h: maxY - minY };
+  }
+
+  function build() {
+    var r = art.getBoundingClientRect(), pad = parseFloat(getComputedStyle(art).paddingLeft);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width - pad * 2; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    var gap = W < 600 ? 14 : 23, s = sample(letter, (H - 56) * 1.15, gap);
+    var ox = (W - s.w) / 2, oy = (H - s.h) / 2 + 8;
+    dots = s.pts.map(function (p) {
+      var L = 30 + Math.random() * 90;   // string length: each dot hangs from a pivot above it
+      return { px: p.x + ox, py: p.y + oy - L, L: L, a: 0, w: 0, r: gap * 0.4, str: Math.random() < 0.08 };
+    });
+    // underline the same letter in the logo
+    if (logo) {
+      logo.innerHTML = ''; var done = false;
+      NAME.split('').forEach(function (ch) {
+        if (!done && ch.toUpperCase() === letter) { var u = document.createElement('u'); u.textContent = ch; logo.appendChild(u); done = true; }
+        else logo.appendChild(document.createTextNode(ch));
+      });
+    }
+    draw();
+  }
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = '#E4E4E4'; ctx.lineWidth = 1; ctx.beginPath();   // a few faint strings
+    dots.forEach(function (d) {
+      if (!d.str) return;
+      ctx.moveTo(d.px, d.py); ctx.lineTo(d.px + d.L * Math.sin(d.a), d.py + d.L * Math.cos(d.a));
+    });
+    ctx.stroke();
+    ctx.fillStyle = '#111'; ctx.beginPath();
+    dots.forEach(function (d) {
+      var x = d.px + d.L * Math.sin(d.a), y = d.py + d.L * Math.cos(d.a);
+      ctx.moveTo(x + d.r, y); ctx.arc(x, y, d.r, 0, Math.PI * 2);
+    });
+    ctx.fill();
+  }
+
+  // swing: the cursor's sideways speed pushes nearby dots, gravity pulls them back, they settle in about 2 seconds
+  function step() {
+    var R = 60;
+    dots.forEach(function (d) {
+      var x = d.px + d.L * Math.sin(d.a), y = d.py + d.L * Math.cos(d.a);
+      var dx = x - mouse.x, dy = y - mouse.y, dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < R) d.w += mouse.vx * (1 - dist / R) * 0.0022 / (d.L / 60);
+      d.w -= (0.78 / d.L) * Math.sin(d.a);
+      d.w *= 0.958;
+      d.a += d.w;
+    });
+    mouse.vx *= 0.8;
+    draw();
+    requestAnimationFrame(step);
+  }
+
+  art.addEventListener('pointermove', function (e) {
+    var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (mouse.x > -9000) mouse.vx = x - mouse.x;
+    mouse.x = x; mouse.y = y;
   });
-  document.documentElement.addEventListener('mouseleave', function () { cur.classList.remove('on'); });
+  art.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; mouse.vx = 0; });
+  art.addEventListener('click', function () {   // click for another letter
+    var n; do { n = LETTERS[Math.floor(Math.random() * LETTERS.length)]; } while (n === letter);
+    letter = n; build();
+  });
+
+  var lastW = 0, t;
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(function () { if (art.clientWidth !== lastW) { lastW = art.clientWidth; build(); } }, 150);   // ignore height-only changes (mobile address bar)
+  });
+  var start = function () { lastW = art.clientWidth; build(); if (!reduce) requestAnimationFrame(step); };
+  (document.fonts && document.fonts.load ? document.fonts.load('700 100px Switzer') : Promise.resolve()).then(start, start);
 })();
 </script>
 </body>
