@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot graphic options — Park Hyo Jin — Portfolio</title>
+<style>
+@font-face{font-family:'Pretendard';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Pretendard-Regular.otf) format('opentype')}
+@font-face{font-family:'Pretendard';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/Pretendard-Medium.otf) format('opentype')}
+@font-face{font-family:'Pretendard';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/Pretendard-SemiBold.otf) format('opentype')}
+@font-face{font-family:'Pretendard';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Pretendard-Bold.otf) format('opentype')}
+
+/* ---------- Design tokens ---------- */
+:root{
+  --ink:#2E2E2E;          /* text + lines */
+  --ink-strong:#111;      /* project names */
+  --mute:#8A8A8A;         /* secondary text */
+  --line-soft:#EDEDED;    /* header divider */
+  --tile:#ABABAB;         /* grey behind presentation pages in the strip */
+  --tile-light:#F2F2F0;   /* "view all" tile */
+  --bg:#FFFFFF;
+  --cursor:#FF7C3A;       /* mouse cursor dot */
+  --pad:50px;             /* side margin, same as design-seoul.com (16px on phones) */
+}
+*{box-sizing:border-box}
+@media (max-width:760px){:root{--pad:16px}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,'Apple SD Gothic Neo','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.6}
+body.lock{overflow:hidden}
+a{color:var(--ink);text-decoration:none}a:hover{color:#000;text-decoration:underline;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+
+/* ---------- Header ---------- */
+.header{position:relative;z-index:10;display:grid;grid-template-columns:calc(28vw - var(--pad)) minmax(0,1fr) auto;align-items:center;height:88px;padding:0 var(--pad)}   /* after design-seoul.com: logo / nav at 28% / links on the right, no line */
+.header a{display:inline-flex;align-items:center}
+.logo{align-items:baseline!important;gap:6px;font-size:22px;line-height:1;letter-spacing:-.01em;color:var(--ink-strong)}
+.logo:hover{text-decoration:none}
+.logo b,.logo span{font-weight:700}
+.logo small{align-self:flex-end;margin-left:12px;font-size:8px;font-weight:600;letter-spacing:.06em}
+.nav,.hlinks{display:flex;align-items:center;font-size:14px;text-transform:uppercase}
+.nav{gap:8px}.nav i{font-style:normal;line-height:1;transform:translateY(-3px)}
+.hlinks{gap:18px}
+@media (max-width:760px){.header{grid-template-columns:auto auto;justify-content:space-between;height:64px}.logo{font-size:19px}.logo small{display:none}.hlinks{display:none}}
+
+/* ---------- Top area: empty for now — a graphic will go here (height = design-seoul's gap between header and tabs) ---------- */
+.heroArt{height:24vw;min-height:160px}
+
+/* ---------- Works ---------- */
+.works-title{margin:0 var(--pad);border-bottom:1px solid var(--ink);padding:0 0 12px;display:flex;gap:12px;align-items:flex-start;font-size:13px;letter-spacing:.01em;line-height:1.2}
+.works-title h2{margin:0;font:inherit;display:inline-flex;gap:4px;align-items:flex-start}
+.works-title span{color:var(--mute)}
+
+/* Project block — Figma: 100px top/bottom, info row, 51px gap, strip */
+.wk{padding-top:100px}
+.wkLine{height:1px;background:#E0E0E0;margin:100px 0 0 var(--pad)}
+.wkTop{display:grid;grid-template-columns:clamp(150px,16.7vw,240px) minmax(0,1fr);gap:8px 24px;align-items:start;padding:0 var(--pad);text-transform:uppercase}
+.wkName{all:unset;cursor:pointer;color:var(--ink-strong)}
+.wkName{font-size:13px;font-weight:700;line-height:1.2}
+.wkName:hover{text-decoration:underline;text-underline-offset:3px}
+.wkName:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wkMeta{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:12px;line-height:19.8px;color:#474747;text-transform:none}
+/* scope tags after the period · role (after order.design): grey, underlined */
+.wkTags{display:flex;flex-wrap:wrap;gap:4px 14px}
+.wkTags span{color:#8A8A8A;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* Thumbnail strip: 773x435 tiles at 1920 (40.26vw), 5px gap. It does not scroll: it stops on the photo cut off by
+   the right edge, which carries VIEW MORE, so the only way to see more is to open the project */
+.stripWrap{position:relative;margin-top:51px}
+.strip{display:flex;gap:5px;overflow:hidden;overflow:clip;padding:0 var(--pad);user-select:none}
+.slide{all:unset;box-sizing:border-box;flex:0 0 40.26vw;min-width:260px;aspect-ratio:773/435;background:var(--tile);overflow:hidden;cursor:pointer}
+.slide img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;transition:transform 900ms cubic-bezier(.2,.7,.2,1)}
+.slide:hover img{transform:scale(1.02)}
+.slide:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+/* VIEW MORE (draft 1): the photo cut off by the right edge gets a light dim and a label in its lower-left corner */
+.slide{position:relative}
+.slide::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.32);opacity:0;transition:opacity 300ms ease;pointer-events:none}
+.vmTag{position:absolute;left:28px;bottom:28px;z-index:1;display:inline-flex;gap:8px;font-size:12px;font-weight:600;letter-spacing:.04em;line-height:1;color:#fff;opacity:0;transition:opacity 300ms ease;pointer-events:none}
+.slide.cut::after,.slide.cut .vmTag{opacity:1}
+
+/* ---------- Closing statement (after design-seoul.com): small label, big English lines, light Korean lines ---------- */
+.outro{padding:100px var(--pad) clamp(80px,7.3vw,140px)}
+.outroLabel{margin:0;font-size:13px;line-height:1.2;letter-spacing:.01em;text-transform:uppercase}
+.outroEn{margin:clamp(24px,2.1vw,40px) 0 0;max-width:1200px;font-size:clamp(18px,1.25vw,24px);line-height:1.55;color:var(--ink-strong)}
+.outroKo{margin:clamp(28px,2.6vw,50px) 0 0;max-width:1200px;font-size:clamp(14px,.9375vw,18px);line-height:1.9;color:#C4C4C4}
+.outro p span{display:block}   /* one sentence per line on wide screens */
+@media (max-width:760px){.outro p span{display:inline}}
+
+/* ---------- Cursor (after yeongkyu-yoo.com): a 20px orange dot; over anything clickable it grows just a little (1.4x) ---------- */
+html.dotc,html.dotc *{cursor:none!important}
+.cur{position:fixed;left:0;top:0;z-index:100;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--cursor);pointer-events:none;opacity:0;transition:scale 200ms ease,opacity 200ms ease}
+.cur.on{opacity:1}
+.cur.hover{scale:1.4}
+
+/* ---------- Footer bar ---------- */
+.footer{padding:40px var(--pad) 48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 24px;align-items:baseline;font-size:15px;line-height:1.2;letter-spacing:.01em}
+.footer .row{display:contents}   /* copyright on top; EMAIL / BACK TO TOP sit on the bottom line, level with N. R. E. */
+.footer .row>span{grid-column:1;grid-row:1}
+.footer .info{grid-column:1;grid-row:2}
+.footer .links{grid-column:2;grid-row:2}
+@media (max-width:760px){.footer{grid-template-columns:minmax(0,1fr)}.footer .links{grid-column:1;grid-row:3}}
+.footer .links{display:flex;gap:24px}
+.footer .links a{display:inline-flex;align-items:center}
+.footer .info{font-size:14px;white-space:pre-wrap}
+
+/* ---------- Project viewer ---------- */
+.viewer{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
+.viewer.open{display:block}
+.vbar{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.95);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:8px var(--pad);border-bottom:1px solid var(--line-soft)}
+.vbar .info{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
+.vbar .name{font-size:16px;font-weight:600}
+.vbar .sub{color:var(--mute)}
+.close{background:none;border:1px solid var(--ink);border-radius:999px;padding:0 18px;height:44px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.close:hover{background:var(--ink);color:#fff}
+.pages{max-width:1600px;margin:0 auto;padding:0 clamp(0px,2vw,40px);display:flex;flex-direction:column}
+.pages img{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#EEE}
+.nextwrap{max-width:1600px;margin:0 auto;padding:0 var(--pad)}
+.nextp{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:56px 0 72px;border-top:1px solid var(--ink)}
+.nextp:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.nextp small{display:block;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:8px;font-size:13px}
+.nextp span{font-size:28px}
+
+@media (max-width:760px){.heroArt{height:48vw}
+  .wkTop{grid-template-columns:1fr}.slide{flex-basis:72vw}}
+
+/* ===== DEMO: dot-grid graphic options for the top area (dot-options.html only) ===== */
+.heroArt{position:relative;padding:0 var(--pad)}
+.dotArt{display:block;width:100%;height:100%}
+.moBar{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:90;display:flex;gap:4px;padding:6px;background:#fff;border:1px solid #DADADA;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.08);font-size:12px}
+.moBar button{all:unset;cursor:pointer;white-space:nowrap;padding:8px 14px;border-radius:999px;color:#474747}
+.moBar button[aria-pressed="true"]{background:#2E2E2E;color:#fff}
+.moNote{position:fixed;left:50%;bottom:78px;translate:-50% 0;z-index:90;font-size:12px;color:#474747;background:#fff;padding:6px 12px;border-radius:6px;white-space:nowrap}
+
+/* option 5: colour dots (one per brand colour) + spaced name, static */
+.colorArt{display:none;position:absolute;inset:0 var(--pad)}
+[data-g=color] .colorArt{display:block}[data-g=color] .dotArt{visibility:hidden}
+.cDot{position:absolute;width:max(1.9vw,12px);aspect-ratio:1;border-radius:50%;translate:-50% -50%}
+.cName{position:absolute;right:40%;top:9%;display:flex;flex-direction:column;align-items:flex-end;font-size:max(2.25vw,16px);line-height:1.2;font-weight:400;letter-spacing:.5em;margin-right:-.5em;color:var(--ink-strong)}
+.cName .v{writing-mode:vertical-rl;line-height:1;margin-right:.5em;margin-bottom:.35em}
+.cName .h{display:block}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#top" aria-label="Hyo Jin Park"><span>Hyo Jin Park</span></a>
+  <nav class="nav" aria-label="Primary"><a href="about.html">About</a><i aria-hidden="true">·</i><a href="#contact">Contact</a></nav>
+  <div class="hlinks"><a href="mailto:099ca@naver.com">Email</a></div>
+</header>
+
+<section id="top" class="heroArt" aria-label="Intro"><canvas class="dotArt" id="dotArt" aria-hidden="true"></canvas><div class="colorArt" aria-hidden="true"><span class="cDot" style="left:20%;top:64%;background:#24412F" title="더한옥 초록"></span><span class="cDot" style="left:8%;top:86%;background:#A9A9A9" title=""></span><span class="cDot" style="left:45%;top:62%;background:#CBBFA8" title="더한옥 돌"></span><span class="cDot" style="left:70%;top:36%;background:#1F1F1F" title="코나아이 블랙"></span><span class="cDot" style="left:82%;top:50%;background:#D7262E" title="코나아이 레드"></span><span class="cDot" style="left:91%;top:63%;background:#E9B92F" title="캐릭터 노랑"></span><span class="cDot" style="left:66%;top:13%;background:#FF7C3A" title="나 (커서 주황)"></span><span class="cDot" style="left:71%;top:72%;background:#3B3D33" title=""></span><span class="cDot" style="left:76%;top:88%;background:#8E7C7F" title=""></span><p class="cName" style="margin-top:0;margin-bottom:0"><span class="v">PARK</span><span class="h">HYO</span><span class="h">JIN</span></p></div></section>
+
+<section id="works" aria-label="Selected works">
+  <div class="works-title"><h2>SELECTED WORKS</h2><span id="workCount"></span></div>
+  <div id="workList"></div>
+</section>
+
+<section class="outro" aria-label="Closing">
+  <p class="outroLabel">Let's work together.</p>
+  <p class="outroEn">
+    <span>I design brand identities that start from meaning.</span>
+    <span>From logo and package to print, web and social content,</span>
+    <span>I shape every touchpoint into one consistent visual language —</span>
+    <span>clear in structure, careful in detail,</span>
+    <span>and built to work wherever the brand meets people.</span>
+  </p>
+  <p class="outroKo" lang="ko">
+    <span>브랜드가 가진 의미에서 출발해 아이덴티티를 설계합니다.</span>
+    <span>로고와 패키지부터 인쇄물, 웹, SNS 콘텐츠까지 모든 접점을 하나의 시각 언어로 이어갑니다.</span>
+    <span>명확한 구조와 섬세한 디테일로, 브랜드가 사람을 만나는 모든 곳에서 제대로 작동하는 디자인을 만듭니다.</span>
+  </p>
+</section>
+
+<footer id="contact" class="footer">
+  <div class="row">
+    <span>PARK HYO JIN. © 2026 ALL RIGHTS RESERVED.</span>
+    <div class="links"><a href="mailto:099ca@naver.com">EMAIL ↗</a><a href="#top">BACK TO TOP ↑</a></div>
+  </div>
+  <span class="info">N. PARK HYO JIN   R. BRAND DESIGNER   E. 099ca@naver.com</span>
+</footer>
+
+<div class="cur" aria-hidden="true"></div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Project">
+  <div class="vbar">
+    <div class="info"><span class="name" id="vName"></span><span class="sub" id="vPeriod"></span><span class="sub" id="vCount"></span></div>
+    <button type="button" class="close" id="vClose">Close ✕</button>
+  </div>
+  <div class="pages" id="vPages"></div>
+  <div class="nextwrap">
+    <button type="button" class="nextp" id="vNext"><small>Next project</small><span id="vNextName"></span></button>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   PROJECTS — edit everything about the work list here.
+   photos   : big photos shown first in the strip (cropped to fill the tile)
+   pages    : every presentation page, in order (shown whole on grey; all of them in the viewer)
+   stripPages: how many of those pages also appear in the strip
+   period · role: the one line next to the project name
+   ===================================================================== */
+var STRIP_TILES = 3;   // photos shown per project on the main page; the last visible one says VIEW MORE
+function seq(prefix, n) {
+  var out = [];
+  for (var i = 1; i <= n; i++) out.push('images/' + prefix + '-' + (i < 10 ? '0' + i : i) + '.jpg');
+  return out;
+}
+var PROJECTS = [
+  { title: 'THE HANOK HERITAGE', client: 'The Hanok Heritage',
+    scope: 'Brand renewal — Package — Print — Digital — SNS', info: 'Branding · Hotel · 2024 – Present', period: '2024 – Present', role: 'Planning & Design',
+    photos: ['images/card-hanok-a.jpg', 'images/card-hanok-b.jpg'], pages: seq('hanok', 19), stripPages: 6 },
+  { title: 'KONA I', client: 'KONA I',
+    scope: 'Card — SNS — Email — Print — App promotion', info: 'Branding · In-house · 2023 – Present', period: '2023 – Present', role: 'Planning & Design',
+    photos: ['images/card-kona.jpg'], pages: seq('kona', 8), stripPages: 7 },
+  { title: 'CHARACTER DESIGN', client: 'Buri & Onbit',
+    scope: 'Character design — Goods — Emoticon', info: 'Character · Emoticon · Apr. 2023', period: 'Apr. 2023', role: 'Character Design',
+    photos: ['images/card-buri-a.jpg'], pages: seq('buri', 2), stripPages: 2 }
+];
+
+/* ---------- Works list, thumbnail strips, full-screen viewer ---------- */
+(function () {
+  var list = document.getElementById('workList');
+  var viewer = document.getElementById('viewer');
+  var current = 0, lastOpener = null;
+  var pad2 = function (n) { return n < 10 ? '0' + n : '' + n; };
+  document.getElementById('workCount').textContent = '(' + pad2(PROJECTS.length) + ')';
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  PROJECTS.forEach(function (p, i) {
+    var wk = el('article', 'wk'); wk.setAttribute('aria-label', p.title);
+
+    var top = el('div', 'wkTop');
+    var name = el('button', 'wkName', p.title); name.type = 'button';
+    var meta = el('div', 'wkMeta');
+    meta.appendChild(el('span', null, p.period + ' · ' + p.role));
+    var tags = el('span', 'wkTags');
+    p.scope.split(' — ').forEach(function (t) { tags.appendChild(el('span', null, t)); });
+    meta.appendChild(tags);
+    top.appendChild(name); top.appendChild(meta);
+    wk.appendChild(top);
+
+    var strip = el('div', 'strip');
+    var tiles = p.photos.map(function (src) { return { src: src, fit: 'cover' }; })
+      .concat(p.pages.slice(0, p.stripPages).map(function (src) { return { src: src, fit: 'contain' }; }))
+      .slice(0, STRIP_TILES);
+    tiles.forEach(function (t, k) {
+      var s = el('button', 'slide'); s.type = 'button';
+      s.setAttribute('aria-label', 'Open ' + p.client + ' — image ' + (k + 1));
+      var img = el('img'); img.src = t.src; img.alt = ''; img.loading = 'lazy'; img.draggable = false; img.style.objectFit = t.fit;
+      var tag = el('span', 'vmTag'); tag.setAttribute('aria-hidden', 'true');
+      tag.appendChild(el('span', null, 'VIEW MORE')); tag.appendChild(el('span', null, '→'));
+      s.appendChild(img); s.appendChild(tag); strip.appendChild(s);
+    });
+    var wrap = el('div', 'stripWrap');
+    wrap.appendChild(strip);
+    wk.appendChild(wrap);
+    wk.appendChild(el('div', 'wkLine'));
+    // mark the photo cut off by the right edge of the screen — it gets the dim and VIEW MORE
+    var slides = [].slice.call(strip.querySelectorAll('.slide'));
+    var edge = function () {
+      var right = strip.getBoundingClientRect().right, found = false;
+      slides.forEach(function (sl) {
+        var b = sl.getBoundingClientRect();
+        var cut = !found && b.right > right + 1 && b.left < right - 40;
+        if (!found && !cut && sl === slides[slides.length - 1]) cut = true; // very wide screens: last photo still carries it
+        if (cut) found = true;
+        sl.classList.toggle('cut', cut);
+      });
+    };
+    window.addEventListener('resize', edge);
+    requestAnimationFrame(edge);
+    list.appendChild(wk);
+
+    // the name or any photo opens the full-screen viewer
+    var opener = function (e) { open(i, e.currentTarget); };
+    name.addEventListener('click', opener);
+    slides.forEach(function (sl) { sl.addEventListener('click', opener); });
+  });
+
+  function open(i, from) {
+    current = i;
+    if (from) lastOpener = from;
+    var p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
+    document.getElementById('vName').textContent = p.title;
+    document.getElementById('vPeriod').textContent = p.period;
+    document.getElementById('vCount').textContent = p.pages.length + ' pages';
+    document.getElementById('vNextName').textContent = next.title + ' →';
+    viewer.setAttribute('aria-label', p.title);
+    var pages = document.getElementById('vPages');
+    pages.innerHTML = '';
+    p.pages.forEach(function (src, k) {
+      var img = el('img'); img.src = src; img.loading = 'lazy'; img.alt = p.title + ' — page ' + (k + 1);
+      pages.appendChild(img);
+    });
+    viewer.classList.add('open');
+    viewer.scrollTop = 0;
+    document.body.classList.add('lock');
+    document.getElementById('vClose').focus();
+  }
+  function close() {
+    viewer.classList.remove('open');
+    document.body.classList.remove('lock');
+    if (lastOpener) lastOpener.focus();
+  }
+  document.getElementById('vClose').addEventListener('click', close);
+  document.getElementById('vNext').addEventListener('click', function () { open((current + 1) % PROJECTS.length); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && viewer.classList.contains('open')) close(); });
+})();
+
+/* ---------- Dot cursor: follows the mouse directly; slightly bigger over links, buttons and photos ---------- */
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var cur = document.querySelector('.cur');
+  document.documentElement.classList.add('dotc');
+  document.addEventListener('mousemove', function (e) {
+    cur.style.translate = e.clientX + 'px ' + e.clientY + 'px';   // separate from scale, so growing never moves the dot
+    cur.classList.add('on');
+    cur.classList.toggle('hover', !!(e.target.closest && e.target.closest('a,button')));
+  });
+  document.documentElement.addEventListener('mouseleave', function () { cur.classList.remove('on'); });
+})();
+</script>
+
+<div class="moNote" id="moNote"></div>
+<div class="moBar" role="group" aria-label="Graphic options">
+  <button type="button" data-k="hjp">1 · HJP</button>
+  <button type="button" data-k="roof">2 · 한옥 지붕</button>
+  <button type="button" data-k="dot">3 · 큰 점 하나</button>
+  <button type="button" data-k="name">4 · 이름 전광판</button>
+  <button type="button" data-k="color">5 · 색 점 + 이름</button>
+</div>
+<script>
+(function(){
+  var NOTES={hjp:'이니셜 HJP를 점으로 — 끝에 주황 마침표 하나',
+    roof:'한옥 지붕선(첫 작업 더한옥에서) — 주황 점은 해',
+    dot:'사이트 심볼인 점(●)을 점들로 크게 — 가운데 주황 점',
+    name:'이름 전체를 도트 전광판처럼 꽉 채워서 — 끝에 주황 점',
+    color:'점 하나 = 내 브랜드 색 하나 (더한옥·코나아이·캐릭터) + 주황 점은 나. 넓은 자간 이름'};
+  var cv=document.getElementById('dotArt'), ctx=cv.getContext('2d'), mode='hjp';
+  var GRID='#E6E6E6', INK='#2E2E2E', ORANGE='#FF7C3A';
+  function shape(m,w,h,pitch){            // draws the shape in black on an offscreen canvas; returns [mask ctx, orange points]
+    var c=document.createElement('canvas'); c.width=w; c.height=h; var g=c.getContext('2d'); g.fillStyle='#000'; var o=[];
+    if(m==='hjp'){
+      var fs=h*0.92; g.font='700 '+fs+'px Pretendard, sans-serif'; g.textBaseline='alphabetic';
+      var tw=g.measureText('HJP').width, x=0, y=h*0.86; g.fillText('HJP',x,y);
+      o.push([x+tw+pitch*2.2, y-pitch*0.6]);
+    } else if(m==='name'){
+      var fs2=h*0.62; g.font='700 '+fs2+'px Pretendard, sans-serif';
+      var t='Hyo Jin Park', tw2=g.measureText(t).width; var sc=(w-pitch*4)/tw2; fs2*=Math.min(sc,1.4); g.font='700 '+fs2+'px Pretendard, sans-serif';
+      tw2=g.measureText(t).width; var y2=h*0.5+fs2*0.36; g.fillText(t,0,y2); o.push([tw2+pitch*1.6,y2-pitch*0.6]);
+    } else if(m==='dot'){
+      var r=h*0.46, cx=w*0.72, cy=h/2; g.beginPath(); g.arc(cx,cy,r,0,7); g.fill(); o.push([cx,cy]);
+    } else if(m==='roof'){
+      var W=Math.min(w*0.62,h*2.6), X=(w-W)/2+w*0.12, H=h*0.92, Y=h*0.04;
+      var P=function(a,b){return [X+a*W,Y+b*H];};
+      g.beginPath();
+      var p=P(.33,.10); g.moveTo(p[0],p[1]);
+      p=P(.67,.10); g.lineTo(p[0],p[1]);
+      var c1=P(.80,.36),c2=P(.93,.52),e=P(1.0,.40); g.bezierCurveTo(c1[0],c1[1],c2[0],c2[1],e[0],e[1]);   // right slope, eave flicks up
+      p=P(.97,.56); g.lineTo(p[0],p[1]);
+      c1=P(.88,.62); e=P(.80,.60); g.quadraticCurveTo(c1[0],c1[1],e[0],e[1]);
+      p=P(.20,.60); g.lineTo(p[0],p[1]);
+      c1=P(.12,.62); e=P(.03,.56); g.quadraticCurveTo(c1[0],c1[1],e[0],e[1]);
+      p=P(0,.40); g.lineTo(p[0],p[1]);
+      c1=P(.07,.52); c2=P(.20,.36); e=P(.33,.10); g.bezierCurveTo(c1[0],c1[1],c2[0],c2[1],e[0],e[1]);
+      g.fill();
+      // ridge ends and four pillars
+      [[.30,.04,.06,.08],[.64,.04,.06,.08]].forEach(function(r){var q=P(r[0],r[1]); g.fillRect(q[0],q[1],r[2]*W,r[3]*H);});
+      [.24,.42,.58,.76].forEach(function(a){var q=P(a,.60); g.fillRect(q[0]-pitch*.4,q[1],pitch*.9,H*.36);});
+      var q2=P(.30,.96); g.fillRect(q2[0]-W*.12,q2[1]-pitch*.4,W*.64,pitch*.9);   // base
+      o.push([X-W*0.22, Y+H*0.18]);
+    }
+    return [g,o];
+  }
+  function draw(){
+    var box=cv.parentNode, cs=getComputedStyle(box), pl=parseFloat(cs.paddingLeft);
+    var w=box.clientWidth-pl*2, h=box.clientHeight, dpr=window.devicePixelRatio||1;
+    cv.style.width=w+'px'; cv.style.height=h+'px'; cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+    var pitch=w<700?8:12, R=w<700?2.4:3.6;
+    var cols=Math.floor(w/pitch)+1, rows=Math.floor(h/pitch);
+    var ox=0, oy=(h-(rows-1)*pitch)/2;
+    var res=shape(mode,w,h,pitch), m=res[0].getImageData(0,0,w,h).data, or=res[1];
+    for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){
+      var x=ox+i*pitch, y=oy+j*pitch; if(x>w)continue;
+      var on=m[((Math.round(y)*w+Math.round(Math.min(x,w-1)))*4)+3]>128;
+      var isO=or.some(function(p){return Math.abs(p[0]-x)<=pitch/2&&Math.abs(p[1]-y)<=pitch/2;});
+      ctx.beginPath(); ctx.fillStyle=isO?ORANGE:(on?INK:GRID); ctx.arc(x,y,(on||isO)?R:1.2,0,7); ctx.fill();
+    }
+  }
+  function set(k){mode=k;document.documentElement.dataset.g=k;location.hash='g='+k;
+    [].forEach.call(document.querySelectorAll('.moBar button'),function(b){b.setAttribute('aria-pressed',b.dataset.k===k);});
+    document.getElementById('moNote').textContent=NOTES[k]; draw();}
+  [].forEach.call(document.querySelectorAll('.moBar button'),function(b){b.addEventListener('click',function(){set(b.dataset.k);});});
+  addEventListener('resize',draw);
+  var h=(location.hash.match(/g=(\w+)/)||[])[1];
+  (document.fonts?document.fonts.load('700 100px Pretendard'):Promise.resolve()).then(function(){set(NOTES[h]?h:'color');});
+})();
+</script>
+
+<script>
+/* option 5 motion: dots drop in one by one and bounce into place, then float slowly;
+   dots near the mouse are gently pushed away. Off with reduced motion. */
+(function(){
+  var art=document.querySelector('.colorArt'); if(!art) return;
+  var dots=[].slice.call(art.querySelectorAll('.cDot'));
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mx=-1e4,my=-1e4, t0=null, started=false;
+  var st=dots.map(function(d,i){return {el:d, ph:Math.random()*6.28, sp:.6+Math.random()*.5, px:0, py:0, delay:i*110};});
+  function bounce(t){ // easeOutBounce
+    var n=7.5625,d=2.75; if(t<1/d)return n*t*t; if(t<2/d)return n*(t-=1.5/d)*t+.75; if(t<2.5/d)return n*(t-=2.25/d)*t+.9375; return n*(t-=2.625/d)*t+.984375; }
+  addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;});
+  addEventListener('mouseleave',function(){mx=my=-1e4;});
+  function frame(now){
+    if(document.documentElement.dataset.g!=='color'){t0=null;requestAnimationFrame(frame);return;}
+    if(t0===null)t0=now;
+    var t=(now-t0)/1000, box=art.getBoundingClientRect(), A=Math.max(box.width*.006,3);
+    st.forEach(function(o){
+      var h=o.el.offsetHeight, cx=box.left+o.el.offsetLeft, cy=box.top+o.el.offsetTop;   // layout centre (ignores transforms)
+      // entrance: drop from above the box with a bounce
+      var k=Math.min(Math.max((now-t0-o.delay)/1100,0),1), drop=(1-bounce(k))*-(o.el.offsetTop+h*2);
+      // float
+      var fx=Math.sin(t*o.sp+o.ph)*A, fy=Math.cos(t*o.sp*.8+o.ph)*A;
+      // push away from the mouse
+      var dx=cx-mx, dy=cy-my, dist=Math.hypot(dx,dy), R=140, tx=0, ty=0;
+      if(dist<R&&dist>0){var f=(1-dist/R)*36; tx=dx/dist*f; ty=dy/dist*f;}
+      o.px+=(tx+fx-o.px)*.12; o.py+=(ty+fy-o.py)*.12;
+      o.el.style.transform='translate('+o.px.toFixed(1)+'px,'+(o.py+drop).toFixed(1)+'px)';
+      o.el.style.opacity=k>0?1:0;
+    });
+    requestAnimationFrame(frame);
+  }
+  if(!reduce)requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

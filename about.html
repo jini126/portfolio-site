@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Park Hyo Jin</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
+<style>
+@font-face{font-family:'Pretendard';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Pretendard-Regular.otf) format('opentype')}
+@font-face{font-family:'Pretendard';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/Pretendard-SemiBold.otf) format('opentype')}
+@font-face{font-family:'Pretendard';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Pretendard-Bold.otf) format('opentype')}
+
+/* ---------- Design tokens ---------- */
+:root{
+  --ink:#2E2E2E;          /* text + lines */
+  --ink-strong:#111;      /* project names */
+  --mute:#8A8A8A;         /* secondary text */
+  --line-soft:#EDEDED;    /* header divider */
+  --tile:#ABABAB;         /* grey behind presentation pages in the strip */
+  --tile-light:#F2F2F0;   /* "view all" tile */
+  --bg:#FFFFFF;
+  --pad:50px;             /* side margin, same as design-seoul.com (16px on phones) */
+}
+*{box-sizing:border-box}
+@media (max-width:760px){:root{--pad:16px}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Switzer,Pretendard,'Apple SD Gothic Neo','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.6}
+body.lock{overflow:hidden}
+a{color:var(--ink);text-decoration:none}a:hover{color:#000;text-decoration:underline;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+
+/* ---------- Header ---------- */
+.header{position:relative;z-index:10;display:grid;grid-template-columns:calc(28vw - var(--pad)) minmax(0,1fr) auto;align-items:center;height:88px;padding:0 var(--pad)}   /* after design-seoul.com: logo / nav at 28% / links on the right, no line */
+.header a{display:inline-flex;align-items:center}
+.logo{align-items:baseline!important;gap:6px;font-size:22px;line-height:1;letter-spacing:-.01em;color:var(--ink-strong)}
+.logo:hover{text-decoration:none}
+.logo b,.logo span{font-weight:700}
+.logo small{align-self:flex-end;margin-left:12px;font-size:8px;font-weight:600;letter-spacing:.06em}
+.nav,.hlinks{display:flex;align-items:center;font-size:14px;text-transform:uppercase}
+.nav{gap:8px}.nav i{font-style:normal;line-height:1;transform:translateY(-3px)}
+.hlinks{gap:18px}
+@media (max-width:760px){.header{grid-template-columns:auto auto;justify-content:space-between;height:64px}.logo{font-size:19px}.logo small{display:none}.hlinks{display:none}}
+
+/* ---------- Hero: 1920x1080 cover scaled with container units (1px = 100/1920 cqw) ---------- */
+.hero{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:var(--bg)}
+.rise{position:absolute;opacity:0;transform:translateY(1cqw);transition:opacity 900ms ease,transform 1100ms cubic-bezier(.2,.7,.2,1)}
+.hero.away .rise{opacity:1;transform:translateY(0)}
+.hero.away .r1{transition-delay:500ms}.hero.away .r2{transition-delay:700ms}.hero.away .r3{transition-delay:900ms}
+.r1{left:2.917cqw;top:2.5cqw;width:64.583cqw;margin:0;font-size:2.083cqw;line-height:2.604cqw;text-transform:uppercase}
+.r2{left:2.917cqw;top:23.385cqw;width:94.167cqw;display:grid;grid-template-columns:26.25cqw 47.083cqw 20.833cqw;font-size:.9375cqw;line-height:1.25cqw;text-transform:uppercase}
+.r2 span:last-child{text-align:right}
+.r3{left:2.917cqw;top:29.115cqw;width:94.167cqw;display:flex;justify-content:space-between;align-items:baseline;font-size:3.125cqw;line-height:3.75cqw}
+.r3 b{letter-spacing:.06em;margin-right:-.06em}
+.caption{position:absolute;left:0;right:0;top:42.708cqw;text-align:center;font-size:.9375cqw;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity 600ms ease}
+.hero.hello .caption{opacity:1}
+.dots{position:absolute;inset:0;pointer-events:none}
+.dot{position:absolute;border-radius:50%;background:var(--ink);will-change:transform,opacity;transition-property:transform,opacity}
+.replay{position:absolute;right:clamp(12px,2.9cqw,56px);bottom:clamp(12px,2cqw,40px);background:rgba(255,255,255,.9);border:1px solid var(--ink);border-radius:999px;padding:0 16px;height:44px;cursor:pointer;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.replay:hover{background:var(--ink);color:#fff}
+
+/* ---------- Works ---------- */
+.works-title{border-bottom:1px solid var(--ink);padding:40px var(--pad) 16px;display:flex;gap:12px;align-items:flex-start;font-size:13px;letter-spacing:.01em;line-height:1.2}
+.works-title h2{margin:0;font:inherit;display:inline-flex;gap:4px;align-items:flex-start}
+.works-title h2 i{width:4px;height:4px;border-radius:50%;background:var(--ink)}   /* the signature dot */
+.works-title span{color:var(--mute)}
+
+/* Project block — sized after design-seoul.com at 1440px wide */
+.wk{padding-top:70px}
+.wkTop{display:grid;grid-template-columns:clamp(150px,16.7vw,240px) minmax(0,1fr) auto;gap:8px 24px;align-items:start;padding:0 var(--pad);text-transform:uppercase}
+.wkName,.wkMore{all:unset;cursor:pointer;color:var(--ink-strong)}
+.wkName{font-size:13px;font-weight:700;line-height:1.2}
+.wkMore{font-size:12px;line-height:19.8px;min-height:44px;margin-top:-12px;display:inline-flex;align-items:center;white-space:nowrap}
+.wkName:hover,.wkMore:hover{text-decoration:underline;text-underline-offset:3px}
+.wkName:focus-visible,.wkMore:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wkMeta{font-size:12px;line-height:19.8px;color:rgba(0,0,0,.72)}
+.wkMeta b{color:var(--ink-strong);font-weight:700}
+
+/* Thumbnail strip: 394x492 tiles, 5px gap, runs off the right edge; drag or swipe sideways */
+.strip{display:flex;gap:5px;overflow-x:auto;padding:0 var(--pad);margin-top:51px;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:none;cursor:grab;user-select:none}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.slide{all:unset;box-sizing:border-box;flex:0 0 27.36vw;max-width:525px;min-width:220px;aspect-ratio:394/492;background:var(--tile);overflow:hidden;scroll-snap-align:start;cursor:inherit}
+.slide img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;transition:transform 900ms cubic-bezier(.2,.7,.2,1)}
+.slide:hover img{transform:scale(1.02)}
+.slide:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.allTile{background:var(--tile-light);display:flex;flex-direction:column;justify-content:space-between;padding:22px;color:var(--ink);transition:background 300ms ease}
+.allTile:hover{background:var(--ink);color:#fff}
+.allCount{font-size:clamp(56px,6vw,96px);line-height:1;letter-spacing:-.03em}
+.allLabel{font-size:13px;text-transform:uppercase;letter-spacing:.02em}
+.wkLine{height:1px;background:var(--ink);margin:70px var(--pad) 0}
+
+/* ---------- About ---------- */
+.about{padding-bottom:110px}
+.about .works-title{padding-top:40px}
+.abRow{display:grid;grid-template-columns:clamp(150px,16.7vw,240px) minmax(0,1fr);gap:8px 24px;padding:70px var(--pad) 0}
+.abLabel{font-size:13px;font-weight:700;line-height:1.2;color:var(--ink-strong);text-transform:uppercase}
+.abLead{margin:0;max-width:930px;font-size:clamp(18px,1.5625vw,30px);line-height:1.25;text-transform:uppercase;margin-top:-.2em}
+.abKo{margin:20px 0 0;max-width:640px;font-size:13px;line-height:1.7;color:var(--mute)}
+.abList{list-style:none;margin:0;padding:0;font-size:12px;line-height:19.8px;text-transform:uppercase}
+.abList li{display:grid;grid-template-columns:clamp(110px,10vw,180px) minmax(0,1fr) minmax(0,1fr);gap:4px 24px;padding:10px 0;border-top:1px solid var(--line-soft)}
+.abList li:last-child{border-bottom:1px solid var(--line-soft)}
+.abList .yr{color:var(--mute)}
+.abList b{color:var(--ink-strong);font-weight:700}
+.abTags{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:12px;line-height:19.8px;text-transform:uppercase}
+.abMail{font-size:12px;line-height:19.8px;text-transform:uppercase}
+
+/* ---------- Footer bar ---------- */
+.footer{padding:32px var(--pad) 44px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:baseline;font-size:15px;letter-spacing:.01em}
+.footer .row{display:contents}   /* copyright on top; EMAIL / BACK TO TOP sit on the bottom line, level with N. R. E. */
+.footer .row>span{grid-column:1;grid-row:1}
+.footer .info{grid-column:1;grid-row:2}
+.footer .links{grid-column:2;grid-row:2}
+@media (max-width:760px){.footer{grid-template-columns:minmax(0,1fr)}.footer .links{grid-column:1;grid-row:3}}
+.footer .links{display:flex;gap:24px}
+.footer .links a{min-height:44px;display:inline-flex;align-items:center}
+.footer .info{font-size:14px;white-space:pre-wrap}
+
+/* ---------- Project viewer ---------- */
+.viewer{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
+.viewer.open{display:block}
+.vbar{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.95);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:8px var(--pad);border-bottom:1px solid var(--line-soft)}
+.vbar .info{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
+.vbar .name{font-size:16px;font-weight:600}
+.vbar .sub{color:var(--mute)}
+.close{background:none;border:1px solid var(--ink);border-radius:999px;padding:0 18px;height:44px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.close:hover{background:var(--ink);color:#fff}
+.pages{max-width:1600px;margin:0 auto;padding:0 clamp(0px,2vw,40px);display:flex;flex-direction:column}
+.pages img{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#EEE}
+.nextwrap{max-width:1600px;margin:0 auto;padding:0 var(--pad)}
+.nextp{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:56px 0 72px;border-top:1px solid var(--ink)}
+.nextp:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.nextp small{display:block;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:8px;font-size:13px}
+.nextp span{font-size:28px}
+
+@media (max-width:760px){.wkTop{grid-template-columns:1fr}.slide{flex-basis:72vw}
+  .abRow{grid-template-columns:1fr;padding-top:48px}.abList li{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="index.html" aria-label="Hyo Jin Park"><span>Hyo Jin Park</span></a>
+  <nav class="nav" aria-label="Primary"><a href="#about">About</a><i aria-hidden="true">·</i><a href="#contact">Contact</a></nav>
+  <div class="hlinks"><a href="mailto:099ca@naver.com">Email</a></div>
+</header>
+
+<section id="about" class="about" aria-label="About">
+  <div class="works-title"><h2>ABOUT<i aria-hidden="true"></i></h2></div>
+  <div class="abRow">
+    <span class="abLabel">Park Hyo Jin</span>
+    <div>
+      <p class="abLead">Creating meaningful brand identities through thoughtful design and visual storytelling.</p>
+      <p class="abKo">브랜드의 의미를 담은 아이덴티티를 설계하고, 로고부터 패키지·인쇄·디지털 채널까지 하나의 시각 언어로 확장합니다.</p>
+    </div>
+  </div>
+  <div class="abRow">
+    <span class="abLabel">Projects</span>
+    <ul class="abList" id="abProjects"></ul>
+  </div>
+  <div class="abRow">
+    <span class="abLabel">Capabilities</span>
+    <ul class="abTags" id="abCaps"></ul>
+  </div>
+  <div class="abRow">
+    <span class="abLabel">Contact</span>
+    <a class="abMail" href="mailto:099ca@naver.com">E. 099ca@naver.com ↗</a>
+  </div>
+</section>
+
+<footer id="contact" class="footer">
+  <div class="row">
+    <span>PARK HYO JIN. © 2026 ALL RIGHTS RESERVED.</span>
+    <div class="links"><a href="mailto:099ca@naver.com">EMAIL ↗</a><a href="#">BACK TO TOP ↑</a></div>
+  </div>
+  <span class="info">N. PARK HYO JIN   R. BRAND DESIGNER   E. 099ca@naver.com</span>
+</footer>
+
+<script>
+/* =====================================================================
+   PROJECTS — edit everything about the work list here.
+   photos   : big photos shown first in the strip (cropped to fill the tile)
+   pages    : every presentation page, in order (shown whole on grey; all of them in the viewer)
+   stripPages: how many of those pages also appear in the strip
+   ===================================================================== */
+function seq(prefix, n) {
+  var out = [];
+  for (var i = 1; i <= n; i++) out.push('images/' + prefix + '-' + (i < 10 ? '0' + i : i) + '.jpg');
+  return out;
+}
+var PROJECTS = [
+  { title: 'THE HANOK HERITAGE', client: 'The Hanok Heritage',
+    scope: 'Brand renewal — Package — Print — Digital — SNS', info: 'Branding · Hotel · 2024 – Present', period: '2024 – Present',
+    photos: ['images/card-hanok-a.jpg', 'images/card-hanok-b.jpg'], pages: seq('hanok', 19), stripPages: 6 },
+  { title: 'KONA I', client: 'KONA I',
+    scope: 'Card — SNS — Email — Print — App promotion', info: 'Branding · In-house · 2023 – Present', period: '2023 – Present',
+    photos: ['images/card-kona.jpg'], pages: seq('kona', 8), stripPages: 7 },
+  { title: 'CHARACTER DESIGN', client: 'Buri & Onbit',
+    scope: 'Character design — Goods — Emoticon', info: 'Character · Emoticon · Apr. 2023', period: 'Apr. 2023',
+    photos: ['images/card-buri-a.jpg'], pages: seq('buri', 2), stripPages: 2 }
+];
+
+/* ---------- About lists, built from PROJECTS ---------- */
+(function () {
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var abList = document.getElementById('abProjects');
+  PROJECTS.forEach(function (p) {
+    var li = el('li');
+    li.appendChild(el('span', 'yr', p.period));
+    li.appendChild(el('b', null, p.title));
+    li.appendChild(el('span', null, p.info.split(' · ').slice(0, 2).join(' · ')));
+    abList.appendChild(li);
+  });
+  var caps = [];
+  PROJECTS.forEach(function (p) { p.scope.split(' — ').forEach(function (x) { if (caps.indexOf(x) < 0) caps.push(x); }); });
+  var abCaps = document.getElementById('abCaps');
+  caps.forEach(function (x) { abCaps.appendChild(el('li', null, x)); });
+})();
+</script>
+</body>
+</html>

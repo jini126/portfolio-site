@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Park Hyo Jin — Portfolio</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
+<style>
+@font-face{font-family:'Pretendard';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Pretendard-Regular.otf) format('opentype')}
+@font-face{font-family:'Pretendard';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/Pretendard-Medium.otf) format('opentype')}
+@font-face{font-family:'Pretendard';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/Pretendard-SemiBold.otf) format('opentype')}
+@font-face{font-family:'Pretendard';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Pretendard-Bold.otf) format('opentype')}
+
+/* ---------- Design tokens ---------- */
+:root{
+  --ink:#2E2E2E;          /* text + lines */
+  --ink-strong:#111;      /* project names */
+  --mute:#8A8A8A;         /* secondary text */
+  --line-soft:#EDEDED;    /* header divider */
+  --tile:#ABABAB;         /* grey behind presentation pages in the strip */
+  --tile-light:#F2F2F0;   /* "view all" tile */
+  --bg:#FFFFFF;
+  --cursor:#FF7C3A;       /* mouse cursor dot */
+  --pad:50px;             /* side margin, same as design-seoul.com (16px on phones) */
+}
+*{box-sizing:border-box}
+@media (max-width:760px){:root{--pad:16px}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Switzer,Pretendard,'Apple SD Gothic Neo','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.6}
+body.lock{overflow:hidden}
+a{color:var(--ink);text-decoration:none}a:hover{color:#000;text-decoration:underline;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+
+/* ---------- Header ---------- */
+.header{position:relative;z-index:10;display:grid;grid-template-columns:calc(28vw - var(--pad)) minmax(0,1fr) auto;align-items:center;height:88px;padding:0 var(--pad)}   /* after design-seoul.com: logo / nav at 28% / links on the right, no line */
+.header a{display:inline-flex;align-items:center}
+.logo{align-items:baseline!important;gap:6px;font-size:22px;line-height:1;letter-spacing:-.01em;color:var(--ink-strong)}
+.logo:hover{text-decoration:none}
+.logo b,.logo span{font-weight:700}
+.logo small{align-self:flex-end;margin-left:12px;font-size:8px;font-weight:600;letter-spacing:.06em}
+.nav,.hlinks{display:flex;align-items:center;font-size:14px;text-transform:uppercase}
+.nav{gap:8px}.nav i{font-style:normal;line-height:1;transform:translateY(-3px)}
+.hlinks{gap:18px}
+@media (max-width:760px){.header{grid-template-columns:auto auto;justify-content:space-between;height:64px}.logo{font-size:19px}.logo small{display:none}.hlinks{display:none}}
+
+/* ---------- Top area: empty for now — a graphic will go here (height = design-seoul's gap between header and tabs) ---------- */
+.heroArt{height:clamp(96px,12.5vw,240px)}   /* clean top like order.design: header, white space, then the works (1512 → 189px) */
+
+/* ---------- Works ---------- */
+.works-title{margin:0 var(--pad);border-bottom:1px solid var(--ink);padding:0 0 12px;display:flex;gap:12px;align-items:flex-start;font-size:13px;letter-spacing:.01em;line-height:1.2}
+.works-title h2{margin:0;font:inherit;display:inline-flex;gap:4px;align-items:flex-start}
+.works-title span{color:var(--mute)}
+
+/* Project block — Figma: 100px top/bottom, info row, 51px gap, strip */
+.wk{padding-top:100px}
+.wkLine{height:1px;background:#E0E0E0;margin:100px 0 0 var(--pad)}
+.wkTop{display:grid;grid-template-columns:clamp(150px,16.7vw,240px) minmax(0,1fr);gap:8px 24px;align-items:start;padding:0 var(--pad);text-transform:uppercase}
+.wkName{all:unset;cursor:pointer;color:var(--ink-strong)}
+.wkName{font-size:15px;font-weight:700;line-height:1.2}
+.wkName:hover{text-decoration:underline;text-underline-offset:3px}
+.wkName:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wkMeta{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:14px;line-height:22px;color:#474747;text-transform:none}
+/* scope tags after the period · role (after order.design): grey, underlined */
+.wkTags{display:flex;flex-wrap:wrap;gap:4px 14px}
+.wkTags span{color:#8A8A8A;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* Thumbnail strip: 773x435 tiles at 1920 (40.26vw), 5px gap. It does not scroll: it stops on the photo cut off by
+   the right edge, which carries VIEW MORE, so the only way to see more is to open the project */
+.stripWrap{position:relative;margin-top:51px}
+.strip{display:flex;gap:5px;overflow:hidden;overflow:clip;padding:0 var(--pad);user-select:none}
+.slide{all:unset;box-sizing:border-box;flex:0 0 40.26vw;min-width:260px;aspect-ratio:773/435;background:var(--tile);overflow:hidden;cursor:pointer}
+.slide img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;transition:transform 900ms cubic-bezier(.2,.7,.2,1)}
+.slide:hover img{transform:scale(1.02)}
+.slide:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+/* VIEW MORE (draft 1): the photo cut off by the right edge gets a light dim and a label in its lower-left corner */
+.slide{position:relative}
+.slide::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.32);opacity:0;transition:opacity 300ms ease;pointer-events:none}
+.vmTag{position:absolute;left:28px;bottom:28px;z-index:1;display:inline-flex;gap:8px;font-size:12px;font-weight:600;letter-spacing:.04em;line-height:1;color:#fff;opacity:0;transition:opacity 300ms ease;pointer-events:none}
+.slide.cut::after,.slide.cut .vmTag{opacity:1}
+
+/* ---------- Closing statement (after design-seoul.com): small label, big English lines, light Korean lines ---------- */
+/* one line pitch (--lh) for everything: label, EN and KO sit on the same grid, and each gap is exactly one empty line */
+.outro{--lh:clamp(27.9px,1.9375vw,37.2px);padding:100px var(--pad) clamp(80px,7.3vw,140px)}
+.outroLabel{margin:0;font-size:13px;line-height:var(--lh);letter-spacing:.01em;text-transform:uppercase}
+/* closing text as a fixed block (both blocks share one width) */
+.outroEn,.outroKo{width:clamp(480px,33.333vw,640px);max-width:100%;text-wrap:balance;word-break:keep-all}   /* lines balanced to similar length: even word spacing, tidy right edge */
+.outroEn{margin:var(--lh) 0 0;font-size:clamp(18px,1.25vw,24px);line-height:var(--lh);color:var(--ink-strong)}
+.outroKo{margin:var(--lh) 0 0;font-size:clamp(15px,1.0417vw,20px);line-height:var(--lh);color:#C4C4C4}
+.outro p span{display:inline}
+.outro p span+span::before{content:" "}
+@media (max-width:760px){.outroEn,.outroKo{width:100%}}
+
+/* ---------- Cursor (after yeongkyu-yoo.com): a 20px orange dot; over anything clickable it grows just a little (1.4x) ---------- */
+html.dotc,html.dotc *{cursor:none!important}
+.cur{position:fixed;left:0;top:0;z-index:100;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--cursor);pointer-events:none;opacity:0;transition:scale 200ms ease,opacity 200ms ease}
+.cur.on{opacity:1}
+.cur.hover{scale:1.4}
+
+/* ---------- Footer bar ---------- */
+.footer{padding:40px var(--pad) 48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 24px;align-items:baseline;font-size:15px;line-height:1.2;letter-spacing:.01em}
+.footer .row{display:contents}   /* copyright on top; EMAIL / BACK TO TOP sit on the bottom line, level with N. R. E. */
+.footer .row>span{grid-column:1;grid-row:1}
+.footer .info{grid-column:1;grid-row:2}
+.footer .links{grid-column:2;grid-row:2}
+@media (max-width:760px){.footer{grid-template-columns:minmax(0,1fr)}.footer .links{grid-column:1;grid-row:3}}
+.footer .links{display:flex;gap:24px}
+.footer .links a{display:inline-flex;align-items:center}
+.footer .info{font-size:14px;white-space:pre-wrap}
+
+/* ---------- Project viewer ---------- */
+.viewer{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
+.viewer.open{display:block}
+.vbar{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.95);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:8px var(--pad);border-bottom:1px solid var(--line-soft)}
+.vbar .info{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
+.vbar .name{font-size:16px;font-weight:600}
+.vbar .sub{color:var(--mute)}
+.close{background:none;border:1px solid var(--ink);border-radius:999px;padding:0 18px;height:44px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.close:hover{background:var(--ink);color:#fff}
+.pages{max-width:1600px;margin:0 auto;padding:0 clamp(0px,2vw,40px);display:flex;flex-direction:column}
+.pages img{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#EEE}
+.nextwrap{max-width:1600px;margin:0 auto;padding:0 var(--pad)}
+.nextp{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:56px 0 72px;border-top:1px solid var(--ink)}
+.nextp:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.nextp small{display:block;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:8px;font-size:13px}
+.nextp span{font-size:28px}
+
+@media (max-width:760px){.heroArt{height:64px}
+  .wkTop{grid-template-columns:1fr}.slide{flex-basis:72vw}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#top" aria-label="Hyo Jin Park"><span>Hyo Jin Park</span></a>
+  <nav class="nav" aria-label="Primary"><a href="about.html">About</a><i aria-hidden="true">·</i><a href="#contact">Contact</a></nav>
+  <div class="hlinks"><a href="mailto:099ca@naver.com">Email</a></div>
+</header>
+
+<section id="top" class="heroArt" aria-label="Intro"><!-- graphic goes here --></section>
+
+<section id="works" aria-label="Selected works">
+  <div class="works-title"><h2>SELECTED WORKS</h2><span id="workCount"></span></div>
+  <div id="workList"></div>
+</section>
+
+<section class="outro" aria-label="Closing">
+  <p class="outroLabel">Let's work together.</p>
+  <p class="outroEn">
+    <span>I'm Hyo Jin Park, a brand designer.</span>
+    <span>From logo and package to print, web and social content,</span>
+    <span>I design every moment a brand meets people</span>
+    <span>as one connected experience.</span>
+  </p>
+  <p class="outroKo" lang="ko">
+    <span>브랜드 디자이너 박효진입니다.</span>
+    <span>로고와 패키지부터 인쇄물, 웹, SNS 콘텐츠까지</span>
+    <span>브랜드가 사람을 만나는 모든 순간을 하나의 경험으로 디자인합니다.</span>
+  </p>
+</section>
+
+<footer id="contact" class="footer">
+  <div class="row">
+    <span>PARK HYO JIN. © 2026 ALL RIGHTS RESERVED.</span>
+    <div class="links"><a href="mailto:099ca@naver.com">EMAIL ↗</a><a href="#top">BACK TO TOP ↑</a></div>
+  </div>
+  <span class="info">N. PARK HYO JIN   R. BRAND DESIGNER   E. 099ca@naver.com</span>
+</footer>
+
+<div class="cur" aria-hidden="true"></div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Project">
+  <div class="vbar">
+    <div class="info"><span class="name" id="vName"></span><span class="sub" id="vPeriod"></span><span class="sub" id="vCount"></span></div>
+    <button type="button" class="close" id="vClose">Close ✕</button>
+  </div>
+  <div class="pages" id="vPages"></div>
+  <div class="nextwrap">
+    <button type="button" class="nextp" id="vNext"><small>Next project</small><span id="vNextName"></span></button>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   PROJECTS — edit everything about the work list here.
+   photos   : big photos shown first in the strip (cropped to fill the tile)
+   pages    : every presentation page, in order (shown whole on grey; all of them in the viewer)
+   stripPages: how many of those pages also appear in the strip
+   period · role: the one line next to the project name
+   ===================================================================== */
+var STRIP_TILES = 3;   // photos shown per project on the main page; the last visible one says VIEW MORE
+function seq(prefix, n) {
+  var out = [];
+  for (var i = 1; i <= n; i++) out.push('images/' + prefix + '-' + (i < 10 ? '0' + i : i) + '.jpg');
+  return out;
+}
+var PROJECTS = [
+  { title: 'THE HANOK HERITAGE', client: 'The Hanok Heritage',
+    scope: 'Brand renewal — Package — Print — Digital — SNS', info: 'Branding · Hotel · 2024 – Present', period: '2024 – Present', role: 'Planning & Design',
+    photos: ['images/card-hanok-a.jpg', 'images/card-hanok-b.jpg'], pages: seq('hanok', 19), stripPages: 6 },
+  { title: 'KONA I', client: 'KONA I',
+    scope: 'Card — SNS — Email — Print — App promotion', info: 'Branding · In-house · 2023 – Present', period: '2023 – Present', role: 'Planning & Design',
+    photos: ['images/card-kona.jpg'], pages: seq('kona', 8), stripPages: 7 },
+  { title: 'CHARACTER DESIGN', client: 'Buri & Onbit',
+    scope: 'Character design — Goods — Emoticon', info: 'Character · Emoticon · Apr. 2023', period: 'Apr. 2023', role: 'Character Design',
+    photos: ['images/card-buri-a.jpg'], pages: seq('buri', 2), stripPages: 2 }
+];
+
+/* ---------- Works list, thumbnail strips, full-screen viewer ---------- */
+(function () {
+  var list = document.getElementById('workList');
+  var viewer = document.getElementById('viewer');
+  var current = 0, lastOpener = null;
+  var pad2 = function (n) { return n < 10 ? '0' + n : '' + n; };
+  document.getElementById('workCount').textContent = '(' + pad2(PROJECTS.length) + ')';
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  PROJECTS.forEach(function (p, i) {
+    var wk = el('article', 'wk'); wk.setAttribute('aria-label', p.title);
+
+    var top = el('div', 'wkTop');
+    var name = el('button', 'wkName', p.title); name.type = 'button';
+    var meta = el('div', 'wkMeta');
+    var tags = el('span', 'wkTags');
+    p.scope.split(' — ').forEach(function (t) { tags.appendChild(el('span', null, t)); });
+    meta.appendChild(tags);
+    top.appendChild(name); top.appendChild(meta);
+    wk.appendChild(top);
+
+    var strip = el('div', 'strip');
+    var tiles = p.photos.map(function (src) { return { src: src, fit: 'cover' }; })
+      .concat(p.pages.slice(0, p.stripPages).map(function (src) { return { src: src, fit: 'contain' }; }))
+      .slice(0, STRIP_TILES);
+    tiles.forEach(function (t, k) {
+      var s = el('button', 'slide'); s.type = 'button';
+      s.setAttribute('aria-label', 'Open ' + p.client + ' — image ' + (k + 1));
+      var img = el('img'); img.src = t.src; img.alt = ''; img.loading = 'lazy'; img.draggable = false; img.style.objectFit = t.fit;
+      var tag = el('span', 'vmTag'); tag.setAttribute('aria-hidden', 'true');
+      tag.appendChild(el('span', null, 'VIEW MORE')); tag.appendChild(el('span', null, '→'));
+      s.appendChild(img); s.appendChild(tag); strip.appendChild(s);
+    });
+    var wrap = el('div', 'stripWrap');
+    wrap.appendChild(strip);
+    wk.appendChild(wrap);
+    wk.appendChild(el('div', 'wkLine'));
+    // mark the photo cut off by the right edge of the screen — it gets the dim and VIEW MORE
+    var slides = [].slice.call(strip.querySelectorAll('.slide'));
+    var edge = function () {
+      var right = strip.getBoundingClientRect().right, found = false;
+      slides.forEach(function (sl) {
+        var b = sl.getBoundingClientRect();
+        var cut = !found && b.right > right + 1 && b.left < right - 40;
+        if (!found && !cut && sl === slides[slides.length - 1]) cut = true; // very wide screens: last photo still carries it
+        if (cut) found = true;
+        sl.classList.toggle('cut', cut);
+      });
+    };
+    window.addEventListener('resize', edge);
+    requestAnimationFrame(edge);
+    list.appendChild(wk);
+
+    // the name or any photo opens the full-screen viewer
+    var opener = function (e) { open(i, e.currentTarget); };
+    name.addEventListener('click', opener);
+    slides.forEach(function (sl) { sl.addEventListener('click', opener); });
+  });
+
+  function open(i, from) {
+    current = i;
+    if (from) lastOpener = from;
+    var p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
+    document.getElementById('vName').textContent = p.title;
+    document.getElementById('vPeriod').textContent = p.period;
+    document.getElementById('vCount').textContent = p.pages.length + ' pages';
+    document.getElementById('vNextName').textContent = next.title + ' →';
+    viewer.setAttribute('aria-label', p.title);
+    var pages = document.getElementById('vPages');
+    pages.innerHTML = '';
+    p.pages.forEach(function (src, k) {
+      var img = el('img'); img.src = src; img.loading = 'lazy'; img.alt = p.title + ' — page ' + (k + 1);
+      pages.appendChild(img);
+    });
+    viewer.classList.add('open');
+    viewer.scrollTop = 0;
+    document.body.classList.add('lock');
+    document.getElementById('vClose').focus();
+  }
+  function close() {
+    viewer.classList.remove('open');
+    document.body.classList.remove('lock');
+    if (lastOpener) lastOpener.focus();
+  }
+  document.getElementById('vClose').addEventListener('click', close);
+  document.getElementById('vNext').addEventListener('click', function () { open((current + 1) % PROJECTS.length); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && viewer.classList.contains('open')) close(); });
+})();
+
+/* ---------- Dot cursor: follows the mouse directly; slightly bigger over links, buttons and photos ---------- */
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var cur = document.querySelector('.cur');
+  document.documentElement.classList.add('dotc');
+  document.addEventListener('mousemove', function (e) {
+    cur.style.translate = e.clientX + 'px ' + e.clientY + 'px';   // separate from scale, so growing never moves the dot
+    cur.classList.add('on');
+    cur.classList.toggle('hover', !!(e.target.closest && e.target.closest('a,button')));
+  });
+  document.documentElement.addEventListener('mouseleave', function () { cur.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>

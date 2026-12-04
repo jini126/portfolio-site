@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout options — Park Hyo Jin — Portfolio</title>
+<style>
+@font-face{font-family:'Pretendard';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Pretendard-Regular.otf) format('opentype')}
+@font-face{font-family:'Pretendard';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/Pretendard-Medium.otf) format('opentype')}
+@font-face{font-family:'Pretendard';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/Pretendard-SemiBold.otf) format('opentype')}
+@font-face{font-family:'Pretendard';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Pretendard-Bold.otf) format('opentype')}
+
+/* ---------- Design tokens ---------- */
+:root{
+  --ink:#2E2E2E;          /* text + lines */
+  --ink-strong:#111;      /* project names */
+  --mute:#8A8A8A;         /* secondary text */
+  --line-soft:#EDEDED;    /* header divider */
+  --tile:#ABABAB;         /* grey behind presentation pages in the strip */
+  --tile-light:#F2F2F0;   /* "view all" tile */
+  --bg:#FFFFFF;
+  --cursor:#FF7C3A;       /* mouse cursor dot */
+  --pad:50px;             /* side margin, same as design-seoul.com (16px on phones) */
+}
+*{box-sizing:border-box}
+@media (max-width:760px){:root{--pad:16px}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,'Apple SD Gothic Neo','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.6}
+body.lock{overflow:hidden}
+a{color:var(--ink);text-decoration:none}a:hover{color:#000;text-decoration:underline;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+
+/* ---------- Header ---------- */
+.header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:4px var(--pad);border-bottom:1px solid var(--line-soft)}
+.header a{min-height:44px;display:inline-flex;align-items:center}
+.logo{font-weight:700;font-size:16px;letter-spacing:.02em}
+.nav{display:flex;gap:20px;text-transform:uppercase;letter-spacing:.04em}
+
+/* ---------- Hero: the original portfolio cover (Figma "01 Cover", 1920x1080) scaled to the screen width — 1px = 100/1920 cqw ---------- */
+.hero{position:relative;width:100%;height:calc(100vh - 53px);height:calc(100svh - 53px);min-height:36cqw;overflow:hidden;container-type:inline-size;background:var(--bg)}
+.heroBottom{display:contents}
+/* Cover is static, set like the original portfolio cover (no intro animation) */
+.rise{position:absolute;left:var(--pad);right:var(--pad);margin:0}
+.ln{display:block}
+.r1 .ln{white-space:nowrap}   /* keep the two headline lines as set in Figma */
+.ln>span{display:block}
+.r1{top:2.5cqw;font-size:2.083cqw;line-height:2.604cqw;text-transform:uppercase}                     /* 40/50, y 48 */
+.r2{top:23.385cqw;display:grid;grid-template-columns:504fr 904fr 400fr;font-size:1.042cqw;line-height:1.25cqw;font-weight:500;text-transform:uppercase}   /* Medium 20, y 449 */
+.r2>.ln:nth-child(2){text-align:center}
+.r2>.ln:last-child{text-align:right}
+.r3{top:29.115cqw;display:flex;justify-content:space-between;align-items:baseline;font-size:3.125cqw;line-height:3.75cqw}   /* 60/72, y 559 */
+.r3 b{letter-spacing:.04em;margin-right:-.04em}
+
+/* ---------- Works ---------- */
+.works-title{border-bottom:1px solid var(--ink);padding:40px var(--pad) 16px;display:flex;gap:12px;align-items:flex-start;font-size:13px;letter-spacing:.01em;line-height:1.2}
+.works-title h2{margin:0;font:inherit;display:inline-flex;gap:4px;align-items:flex-start}
+.works-title span{color:var(--mute)}
+
+/* Project block — Figma: 100px top/bottom, info row, 51px gap, strip */
+.wk{padding-top:100px}
+.wkLine{height:1px;background:var(--tile);margin:100px 0 0 var(--pad)}
+.wkTop{display:grid;grid-template-columns:clamp(150px,16.7vw,240px) minmax(0,1fr);gap:8px 24px;align-items:start;padding:0 var(--pad);text-transform:uppercase}
+.wkName{all:unset;cursor:pointer;color:var(--ink-strong)}
+.wkName{font-size:13px;font-weight:700;line-height:1.2}
+.wkName:hover{text-decoration:underline;text-underline-offset:3px}
+.wkName:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wkMeta{font-size:12px;line-height:19.8px;color:#474747;text-transform:none}
+
+/* Thumbnail strip: 773x435 tiles at 1920 (40.26vw), 5px gap. It does not scroll: it stops on the photo cut off by
+   the right edge, which carries VIEW MORE, so the only way to see more is to open the project */
+.stripWrap{position:relative;margin-top:51px}
+.strip{display:flex;gap:5px;overflow:hidden;overflow:clip;padding:0 var(--pad);user-select:none}
+.slide{all:unset;box-sizing:border-box;flex:0 0 40.26vw;min-width:260px;aspect-ratio:773/435;background:var(--tile);overflow:hidden;cursor:pointer}
+.slide img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;transition:transform 900ms cubic-bezier(.2,.7,.2,1)}
+.slide:hover img{transform:scale(1.02)}
+.slide:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+/* VIEW MORE (draft 1): the photo cut off by the right edge gets a light dim and a label in its lower-left corner */
+.slide{position:relative}
+.slide::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.32);opacity:0;transition:opacity 300ms ease;pointer-events:none}
+.vmTag{position:absolute;left:28px;bottom:28px;z-index:1;display:inline-flex;gap:8px;font-size:12px;font-weight:600;letter-spacing:.04em;line-height:1;color:#fff;opacity:0;transition:opacity 300ms ease;pointer-events:none}
+.slide.cut::after,.slide.cut .vmTag{opacity:1}
+
+/* ---------- Closing statement (after design-seoul.com): small label, big English lines, light Korean lines ---------- */
+.outro{padding:100px var(--pad) clamp(80px,7.3vw,140px)}
+.outroLabel{margin:0;font-size:13px;line-height:1.2;letter-spacing:.01em;text-transform:uppercase}
+.outroEn{margin:clamp(24px,2.1vw,40px) 0 0;max-width:1200px;font-size:clamp(18px,1.25vw,24px);line-height:1.55;color:var(--ink-strong)}
+.outroKo{margin:clamp(28px,2.6vw,50px) 0 0;max-width:1200px;font-size:clamp(14px,.9375vw,18px);line-height:1.9;color:#C4C4C4}
+.outro p span{display:block}   /* one sentence per line on wide screens */
+@media (max-width:760px){.outro p span{display:inline}}
+
+/* ---------- Cursor (after yeongkyu-yoo.com): a 20px orange dot; over anything clickable it grows just a little (1.4x) ---------- */
+html.dotc,html.dotc *{cursor:none!important}
+.cur{position:fixed;left:0;top:0;z-index:100;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--cursor);pointer-events:none;opacity:0;transition:scale 200ms ease,opacity 200ms ease}
+.cur.on{opacity:1}
+.cur.hover{scale:1.4}
+
+/* ---------- Footer bar ---------- */
+.footer{padding:40px var(--pad) 48px;display:flex;flex-direction:column;gap:28px;font-size:15px;line-height:1.2;letter-spacing:.01em}
+.footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+.footer .links{display:flex;gap:24px}
+.footer .links a{display:inline-flex;align-items:center}
+.footer .info{font-size:14px;white-space:pre-wrap}
+
+/* ---------- Project viewer ---------- */
+.viewer{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
+.viewer.open{display:block}
+.vbar{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.95);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:8px var(--pad);border-bottom:1px solid var(--line-soft)}
+.vbar .info{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
+.vbar .name{font-size:16px;font-weight:600}
+.vbar .sub{color:var(--mute)}
+.close{background:none;border:1px solid var(--ink);border-radius:999px;padding:0 18px;height:44px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.close:hover{background:var(--ink);color:#fff}
+.pages{max-width:1600px;margin:0 auto;padding:0 clamp(0px,2vw,40px);display:flex;flex-direction:column}
+.pages img{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#EEE}
+.nextwrap{max-width:1600px;margin:0 auto;padding:0 var(--pad)}
+.nextp{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:56px 0 72px;border-top:1px solid var(--ink)}
+.nextp:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.nextp small{display:block;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:8px;font-size:13px}
+.nextp span{font-size:28px}
+
+@media (max-width:760px){.hero{height:auto;min-height:0;padding:40px var(--pad) 64px;display:flex;flex-direction:column;gap:56px}.heroBottom{display:flex;flex-direction:column;gap:16px}.rise{position:static}
+  .r1 .ln{white-space:normal}.r1{font-size:22px;line-height:1.25}.r2{font-size:12px;line-height:1.4}.r3{font-size:28px;line-height:1.2}
+  .wkTop{grid-template-columns:1fr}.slide{flex-basis:72vw}}
+
+/* ===== DEMO: photo rhythm options (layout-options.html only) ===== */
+.moBar{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:90;display:flex;gap:4px;padding:6px;background:#fff;border:1px solid #DADADA;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.08);font-size:12px}
+.moBar button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;color:#474747}
+.moBar button[aria-pressed="true"]{background:#2E2E2E;color:#fff}
+.moNote{position:fixed;left:50%;bottom:78px;translate:-50% 0;z-index:90;font-size:12px;color:#474747;background:#fff;padding:6px 12px;border-radius:6px;white-space:nowrap}
+.strip.rh .slide{flex:none}
+.strip.rh .slide img{object-fit:cover!important}
+.rcol{display:flex;flex-direction:column;gap:5px;flex:none}
+.rsp{flex:none;width:calc(clamp(150px,16.7vw,240px) + 19px)}
+[data-lay=a] .strip.rh{align-items:flex-start}
+[data-lay=b] .strip.rh{align-items:flex-end}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#top">Park Hyo Jin</a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#works">Works</a>
+    <a href="about.html">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="top" class="hero" aria-label="Intro">
+  <p class="rise r1"><span class="ln"><span>Creating meaningful brand identities through</span></span><span class="ln"><span>thoughtful design and visual storytelling.</span></span></p>
+  <div class="heroBottom">
+  <div class="rise r2"><span class="ln"><span>Selected works</span></span><span class="ln"><span>Branding design</span></span><span class="ln"><span>2026</span></span></div>
+  <div class="rise r3"><span class="ln"><span>Park Hyo Jin</span></span><b class="ln"><span>PORTFOLIO</span></b></div>
+  </div>
+</section>
+
+<section id="works" aria-label="Selected works">
+  <div class="works-title"><h2>SELECTED WORKS</h2><span id="workCount"></span></div>
+  <div id="workList"></div>
+</section>
+
+<section class="outro" aria-label="Closing">
+  <p class="outroLabel">Let's work together.</p>
+  <p class="outroEn">
+    <span>I design brand identities that start from meaning.</span>
+    <span>From logo and package to print, web and social content,</span>
+    <span>I shape every touchpoint into one consistent visual language —</span>
+    <span>clear in structure, careful in detail,</span>
+    <span>and built to work wherever the brand meets people.</span>
+  </p>
+  <p class="outroKo" lang="ko">
+    <span>브랜드가 가진 의미에서 출발해 아이덴티티를 설계합니다.</span>
+    <span>로고와 패키지부터 인쇄물, 웹, SNS 콘텐츠까지 모든 접점을 하나의 시각 언어로 이어갑니다.</span>
+    <span>명확한 구조와 섬세한 디테일로, 브랜드가 사람을 만나는 모든 곳에서 제대로 작동하는 디자인을 만듭니다.</span>
+  </p>
+</section>
+
+<footer id="contact" class="footer">
+  <div class="row">
+    <span>PARK HYO JIN. © 2026 ALL RIGHTS RESERVED.</span>
+    <div class="links"><a href="mailto:099ca@naver.com">EMAIL ↗</a><a href="#top">BACK TO TOP ↑</a></div>
+  </div>
+  <span class="info">N. PARK HYO JIN   R. BRAND DESIGNER   E. 099ca@naver.com</span>
+</footer>
+
+<div class="cur" aria-hidden="true"></div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Project">
+  <div class="vbar">
+    <div class="info"><span class="name" id="vName"></span><span class="sub" id="vPeriod"></span><span class="sub" id="vCount"></span></div>
+    <button type="button" class="close" id="vClose">Close ✕</button>
+  </div>
+  <div class="pages" id="vPages"></div>
+  <div class="nextwrap">
+    <button type="button" class="nextp" id="vNext"><small>Next project</small><span id="vNextName"></span></button>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   PROJECTS — edit everything about the work list here.
+   photos   : big photos shown first in the strip (cropped to fill the tile)
+   pages    : every presentation page, in order (shown whole on grey; all of them in the viewer)
+   stripPages: how many of those pages also appear in the strip
+   period · role: the one line next to the project name
+   ===================================================================== */
+var STRIP_TILES = 3;   // photos shown per project on the main page; the last visible one says VIEW MORE
+function seq(prefix, n) {
+  var out = [];
+  for (var i = 1; i <= n; i++) out.push('images/' + prefix + '-' + (i < 10 ? '0' + i : i) + '.jpg');
+  return out;
+}
+var PROJECTS = [
+  { title: 'THE HANOK HERITAGE', client: 'The Hanok Heritage',
+    scope: 'Brand renewal — Package — Print — Digital — SNS', info: 'Branding · Hotel · 2024 – Present', period: '2024 – Present', role: 'Planning & Design',
+    photos: ['images/card-hanok-a.jpg', 'images/card-hanok-b.jpg'], pages: seq('hanok', 19), stripPages: 6 },
+  { title: 'KONA I', client: 'KONA I',
+    scope: 'Card — SNS — Email — Print — App promotion', info: 'Branding · In-house · 2023 – Present', period: '2023 – Present', role: 'Planning & Design',
+    photos: ['images/card-kona.jpg'], pages: seq('kona', 8), stripPages: 7 },
+  { title: 'CHARACTER DESIGN', client: 'Buri & Onbit',
+    scope: 'Character design — Goods — Emoticon', info: 'Character · Emoticon · Apr. 2023', period: 'Apr. 2023', role: 'Character Design',
+    photos: ['images/card-buri-a.jpg'], pages: seq('buri', 2), stripPages: 2 }
+];
+
+/* ---------- Works list, thumbnail strips, full-screen viewer ---------- */
+(function () {
+  var list = document.getElementById('workList');
+  var viewer = document.getElementById('viewer');
+  var current = 0, lastOpener = null;
+  var pad2 = function (n) { return n < 10 ? '0' + n : '' + n; };
+  document.getElementById('workCount').textContent = '(' + pad2(PROJECTS.length) + ')';
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  PROJECTS.forEach(function (p, i) {
+    var wk = el('article', 'wk'); wk.setAttribute('aria-label', p.title);
+
+    var top = el('div', 'wkTop');
+    var name = el('button', 'wkName', p.title); name.type = 'button';
+    var meta = el('div', 'wkMeta');
+    meta.textContent = p.period + ' · ' + p.role;
+    top.appendChild(name); top.appendChild(meta);
+    wk.appendChild(top);
+
+    var strip = el('div', 'strip');
+    var tiles = p.photos.map(function (src) { return { src: src, fit: 'cover' }; })
+      .concat(p.pages.slice(0, p.stripPages).map(function (src) { return { src: src, fit: 'contain' }; }))
+      .slice(0, STRIP_TILES);
+    tiles.forEach(function (t, k) {
+      var s = el('button', 'slide'); s.type = 'button';
+      s.setAttribute('aria-label', 'Open ' + p.client + ' — image ' + (k + 1));
+      var img = el('img'); img.src = t.src; img.alt = ''; img.loading = 'lazy'; img.draggable = false; img.style.objectFit = t.fit;
+      var tag = el('span', 'vmTag'); tag.setAttribute('aria-hidden', 'true');
+      tag.appendChild(el('span', null, 'VIEW MORE')); tag.appendChild(el('span', null, '→'));
+      s.appendChild(img); s.appendChild(tag); strip.appendChild(s);
+    });
+    var wrap = el('div', 'stripWrap');
+    wrap.appendChild(strip);
+    wk.appendChild(wrap);
+    wk.appendChild(el('div', 'wkLine'));
+    // mark the photo cut off by the right edge of the screen — it gets the dim and VIEW MORE
+    var slides = [].slice.call(strip.querySelectorAll('.slide'));
+    var edge = function () {
+      var right = strip.getBoundingClientRect().right, found = false;
+      slides.forEach(function (sl) {
+        var b = sl.getBoundingClientRect();
+        var cut = !found && b.right > right + 1 && b.left < right - 40;
+        if (!found && !cut && sl === slides[slides.length - 1]) cut = true; // very wide screens: last photo still carries it
+        if (cut) found = true;
+        sl.classList.toggle('cut', cut);
+      });
+    };
+    window.addEventListener('resize', edge);
+    requestAnimationFrame(edge);
+    list.appendChild(wk);
+
+    // the name or any photo opens the full-screen viewer
+    var opener = function (e) { open(i, e.currentTarget); };
+    name.addEventListener('click', opener);
+    slides.forEach(function (sl) { sl.addEventListener('click', opener); });
+  });
+
+  function open(i, from) {
+    current = i;
+    if (from) lastOpener = from;
+    var p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
+    document.getElementById('vName').textContent = p.title;
+    document.getElementById('vPeriod').textContent = p.period;
+    document.getElementById('vCount').textContent = p.pages.length + ' pages';
+    document.getElementById('vNextName').textContent = next.title + ' →';
+    viewer.setAttribute('aria-label', p.title);
+    var pages = document.getElementById('vPages');
+    pages.innerHTML = '';
+    p.pages.forEach(function (src, k) {
+      var img = el('img'); img.src = src; img.loading = 'lazy'; img.alt = p.title + ' — page ' + (k + 1);
+      pages.appendChild(img);
+    });
+    viewer.classList.add('open');
+    viewer.scrollTop = 0;
+    document.body.classList.add('lock');
+    document.getElementById('vClose').focus();
+  }
+  function close() {
+    viewer.classList.remove('open');
+    document.body.classList.remove('lock');
+    if (lastOpener) lastOpener.focus();
+  }
+  document.getElementById('vClose').addEventListener('click', close);
+  document.getElementById('vNext').addEventListener('click', function () { open((current + 1) % PROJECTS.length); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && viewer.classList.contains('open')) close(); });
+})();
+
+/* ---------- Dot cursor: follows the mouse directly; slightly bigger over links, buttons and photos ---------- */
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var cur = document.querySelector('.cur');
+  document.documentElement.classList.add('dotc');
+  document.addEventListener('mousemove', function (e) {
+    cur.style.translate = e.clientX + 'px ' + e.clientY + 'px';   // separate from scale, so growing never moves the dot
+    cur.classList.add('on');
+    cur.classList.toggle('hover', !!(e.target.closest && e.target.closest('a,button')));
+  });
+  document.documentElement.addEventListener('mouseleave', function () { cur.classList.remove('on'); });
+})();
+</script>
+
+<div class="moNote" id="moNote"></div>
+<div class="moBar" role="group" aria-label="Layout options">
+  <button type="button" data-k="now">지금</button>
+  <button type="button" data-k="a">A · 잡지형</button>
+  <button type="button" data-k="b">B · 크기 교차</button>
+</div>
+<script>
+(function(){
+  var NOTES={now:'지금 사이트: 같은 크기 사진 3장 반복',
+    a:'A: 프로젝트마다 구성이 달라요 — 큰 사진+작은 2장 / 들여쓴 가로 사진 / 정사각+와이드',
+    b:'B: 큰 사진·작은 사진을 번갈아 두고 아래 선에 맞춰요'};
+  var P=function(name,n){return 'images/'+name+'-'+(n<10?'0'+n:n)+'.jpg';};
+  // [src, width(vw), aspect ratio]  ·  {col:[...], w}  ·  'indent'
+  var LAY={
+    a:[
+      [['images/card-hanok-b.jpg',44,1020/824], {w:26,col:[[P('hanok',3),26,16/9],[P('hanok',5),26,16/9]]}, ['images/card-hanok-a.jpg',40,768/531]],
+      ['indent', ['images/card-kona.jpg',56,1808/824], [P('kona',2),36,16/9]],
+      [['images/card-buri-a.jpg',34,894/824], [P('buri',2),64,16/9]]
+    ],
+    b:[
+      [['images/card-hanok-b.jpg',44,1020/824], [P('hanok',3),22,16/9], [P('hanok',5),40,16/9]],
+      [[P('kona',2),22,16/9], ['images/card-kona.jpg',50,1808/824], [P('kona',4),40,16/9]],
+      [['images/card-buri-a.jpg',32,894/824], [P('buri',1),22,16/9], [P('buri',2),48,16/9]]
+    ]
+  };
+  var root=document.documentElement, wks=[].slice.call(document.querySelectorAll('.wk'));
+  var orig=wks.map(function(w){return w.querySelector('.strip').innerHTML;});
+  var mobile=matchMedia('(max-width:760px)');
+  function tile(t,i){
+    var b=document.createElement('button'); b.type='button'; b.className='slide';
+    b.style.width=t[1]+'vw'; b.style.aspectRatio=t[2];
+    var im=document.createElement('img'); im.src=t[0]; im.alt=''; im.draggable=false; b.appendChild(im);
+    var tag=document.createElement('span'); tag.className='vmTag'; tag.innerHTML='<span>VIEW MORE</span><span>→</span>'; b.appendChild(tag);
+    b.addEventListener('click',function(){wks[i].querySelector('.wkName').click();});
+    return b;
+  }
+  function edge(strip){
+    var right=strip.getBoundingClientRect().right, sl=[].slice.call(strip.querySelectorAll('.slide')), any=false;
+    sl.forEach(function(x){var r=x.getBoundingClientRect(),c=r.right>right+1&&r.left<right-40;x.classList.toggle('cut',c);any=any||c;});
+    if(!any&&sl.length)sl[sl.length-1].classList.add('cut');
+  }
+  function render(){
+    var k=root.dataset.lay;
+    wks.forEach(function(w,i){
+      var st=w.querySelector('.strip');
+      if(k==='now'||mobile.matches){st.classList.remove('rh');st.innerHTML=orig[i];
+        [].forEach.call(st.querySelectorAll('.slide'),function(x){x.onclick=function(){w.querySelector('.wkName').click();};});
+        edge(st);return;}
+      st.classList.add('rh'); st.innerHTML='';
+      LAY[k][i].forEach(function(t){
+        if(t==='indent'){var sp=document.createElement('div');sp.className='rsp';st.appendChild(sp);return;}
+        if(t.col){var c=document.createElement('div');c.className='rcol';c.style.width=t.w+'vw';t.col.forEach(function(u){c.appendChild(tile(u,i));});st.appendChild(c);return;}
+        st.appendChild(tile(t,i));
+      });
+      requestAnimationFrame(function(){edge(st);});
+    });
+  }
+  function set(k){root.dataset.lay=k;location.hash='lay='+k;
+    [].forEach.call(document.querySelectorAll('.moBar button'),function(b){b.setAttribute('aria-pressed',b.dataset.k===k);});
+    document.getElementById('moNote').textContent=NOTES[k]+(mobile.matches&&k!=='now'?' (휴대폰은 지금과 같음)':'');render();}
+  [].forEach.call(document.querySelectorAll('.moBar button'),function(b){b.addEventListener('click',function(){set(b.dataset.k);});});
+  addEventListener('resize',render);
+  var h=(location.hash.match(/lay=(\w+)/)||[])[1]; set(NOTES[h]?h:'a');
+})();
+</script>
+</body>
+</html>

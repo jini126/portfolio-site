@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyo Jin Park — Work (editorial draft)</title>
+<style>
+/* Draft: editorial work page after order.design — small mono captions, asymmetric 12-column grid, one image per post */
+:root{
+  --bg:#141414; --fg:#FFFFFF; --mute:#787878; --tag:#787878;
+  --m:118px;                 /* outer margin (order.design: 118px at 1512) */
+  --gap:20px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+:root[data-theme=light]{--bg:#FFFFFF;--fg:#2E2E2E;--mute:#9A9A9A;--tag:#8A8A8A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font:12px/1.45 var(--mono);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* header: nav spread on the left, name on the right */
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:81px var(--m) 0}
+.top ul{display:flex;gap:0;margin:0;padding:0;list-style:none}
+.top li{width:131px}
+.top li a{color:var(--mute)}
+.top li a[aria-current]{color:var(--fg)}
+.top li a:hover{color:var(--fg)}
+.name{font-size:13px;letter-spacing:-.01em;font-weight:700;font-family:"Pretendard",system-ui,sans-serif}
+
+/* posts on a 12-column grid */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:140px;padding:190px var(--m) 160px;align-items:start}
+.post{margin:0}
+.cap{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px}
+.cap b{font-weight:400;color:var(--fg)}
+.cap span{color:var(--tag);text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:4px;text-decoration-thickness:1px}
+.cap i{font-style:normal;color:var(--mute)}
+.post img{display:block;width:100%;height:auto;background:#2a2a2a}
+:root[data-theme=light] .post img{background:#EEE}
+.post a:hover .cap b{text-decoration:underline;text-underline-offset:4px}
+
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:0 var(--m) 80px;color:var(--mute)}
+.foot a:hover{color:var(--fg)}
+
+/* demo switch */
+.sw{position:fixed;right:24px;bottom:24px;display:flex;gap:4px;padding:4px;border:1px solid #444;border-radius:999px;background:var(--bg);font:12px var(--mono)}
+.sw button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;color:var(--mute)}
+.sw button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+
+@media (max-width:900px){
+  :root{--m:16px}
+  .top{padding-top:28px}
+  .top li{width:auto;margin-right:20px}
+  .grid{grid-template-columns:1fr;row-gap:72px;padding-top:88px}
+  .post{grid-column:1 / -1 !important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <ul>
+    <li><a href="#" aria-current="page">work</a></li>
+    <li><a href="about.html">about</a></li>
+    <li><a href="mailto:099ca@naver.com">contact</a></li>
+  </ul>
+  <a class="name" href="#">Hyo Jin Park</a>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<footer class="foot">
+  <span>Hyo Jin Park — Brand designer, Seoul</span>
+  <a href="mailto:099ca@naver.com">099ca@naver.com</a>
+</footer>
+
+<div class="sw" role="group" aria-label="Background">
+  <button type="button" data-t="dark" aria-pressed="true">dark</button>
+  <button type="button" data-t="light" aria-pressed="false">light</button>
+</div>
+
+<script>
+/* one post = one image. col = "start / span N" on the 12-column grid.
+   The first post of a project carries its tags; later ones show only the name + page number. */
+var H = 'The Hanok Heritage', K = 'KONA I', B = 'Character Design';
+var TAGS = {};
+TAGS[H] = ['Brand renewal', 'Package', 'Print', 'Digital', 'SNS'];
+TAGS[K] = ['Card', 'SNS', 'Email', 'Print', 'App promotion'];
+TAGS[B] = ['Character design', 'Goods', 'Emoticon'];
+var POSTS = [
+  { p: H, src: 'images/card-hanok-a.jpg', col: '1 / span 10' },
+  { p: K, src: 'images/card-kona.jpg',    col: '1 / span 7' },
+  { p: B, src: 'images/card-buri-a.jpg',  col: '9 / span 4' },
+  { p: H, src: 'images/hanok-03.jpg',     col: '3 / span 8', n: '03' },
+  { p: K, src: 'images/kona-02.jpg',      col: '1 / span 5', n: '02' },
+  { p: H, src: 'images/card-hanok-b.jpg', col: '8 / span 4' },
+  { p: B, src: 'images/buri-02.jpg',      col: '2 / span 9', n: '02' },
+  { p: H, src: 'images/hanok-05.jpg',     col: '1 / span 6', n: '05' },
+  { p: K, src: 'images/kona-04.jpg',      col: '8 / span 5', n: '04' }
+];
+var seen = {}, grid = document.getElementById('grid');
+POSTS.forEach(function (o) {
+  var f = document.createElement('figure'); f.className = 'post'; f.style.gridColumn = o.col;
+  var a = document.createElement('a'); a.href = 'index.html#works';
+  var cap = document.createElement('figcaption'); cap.className = 'cap';
+  var b = document.createElement('b'); b.textContent = o.p; cap.appendChild(b);
+  if (!seen[o.p]) TAGS[o.p].forEach(function (t) { var s = document.createElement('span'); s.textContent = t; cap.appendChild(s); });
+  else if (o.n) { var i = document.createElement('i'); i.textContent = '— ' + o.n; cap.appendChild(i); }
+  seen[o.p] = true;
+  var img = document.createElement('img'); img.src = o.src; img.alt = o.p; img.loading = 'lazy';
+  a.appendChild(cap); a.appendChild(img); f.appendChild(a); grid.appendChild(f);
+});
+[].forEach.call(document.querySelectorAll('.sw button'), function (btn) {
+  btn.addEventListener('click', function () {
+    document.documentElement.dataset.theme = btn.dataset.t;
+    [].forEach.call(document.querySelectorAll('.sw button'), function (x) { x.setAttribute('aria-pressed', x === btn); });
+  });
+});
+</script>
+</body>
+</html>

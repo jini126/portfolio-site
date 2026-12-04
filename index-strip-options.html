@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Park Hyo Jin — Strip options</title>
+<style>
+@font-face{font-family:'Pretendard';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Pretendard-Regular.otf) format('opentype')}
+@font-face{font-family:'Pretendard';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/Pretendard-SemiBold.otf) format('opentype')}
+@font-face{font-family:'Pretendard';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Pretendard-Bold.otf) format('opentype')}
+
+/* ---------- Design tokens ---------- */
+:root{
+  --ink:#2E2E2E;          /* text + lines */
+  --ink-strong:#111;      /* project names */
+  --mute:#8A8A8A;         /* secondary text */
+  --line-soft:#EDEDED;    /* header divider */
+  --tile:#ABABAB;         /* grey behind presentation pages in the strip */
+  --tile-light:#F2F2F0;   /* "view all" tile */
+  --bg:#FFFFFF;
+  --pad:clamp(16px,2.917vw,56px);   /* 56px at 1920 — the one page grid */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,'Apple SD Gothic Neo','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.6}
+body.lock{overflow:hidden}
+a{color:var(--ink);text-decoration:none}a:hover{color:#000;text-decoration:underline;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+
+/* ---------- Header ---------- */
+.header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:4px var(--pad);border-bottom:1px solid var(--line-soft)}
+.header a{min-height:44px;display:inline-flex;align-items:center}
+.logo{font-weight:700;font-size:16px;letter-spacing:.02em}
+.nav{display:flex;gap:20px;text-transform:uppercase;letter-spacing:.04em}
+
+/* ---------- Hero: 1920x1080 cover scaled with container units (1px = 100/1920 cqw) ---------- */
+.hero{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:var(--bg)}
+.rise{position:absolute;opacity:0;transform:translateY(1cqw);transition:opacity 900ms ease,transform 1100ms cubic-bezier(.2,.7,.2,1)}
+.hero.away .rise{opacity:1;transform:translateY(0)}
+.hero.away .r1{transition-delay:500ms}.hero.away .r2{transition-delay:700ms}.hero.away .r3{transition-delay:900ms}
+.r1{left:2.917cqw;top:2.5cqw;width:64.583cqw;margin:0;font-size:2.083cqw;line-height:2.604cqw;text-transform:uppercase}
+.r2{left:2.917cqw;top:23.385cqw;width:94.167cqw;display:grid;grid-template-columns:26.25cqw 47.083cqw 20.833cqw;font-size:.9375cqw;line-height:1.25cqw;text-transform:uppercase}
+.r2 span:last-child{text-align:right}
+.r3{left:2.917cqw;top:29.115cqw;width:94.167cqw;display:flex;justify-content:space-between;align-items:baseline;font-size:3.125cqw;line-height:3.75cqw}
+.r3 b{letter-spacing:.06em;margin-right:-.06em}
+.caption{position:absolute;left:0;right:0;top:42.708cqw;text-align:center;font-size:.9375cqw;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity 600ms ease}
+.hero.hello .caption{opacity:1}
+.dots{position:absolute;inset:0;pointer-events:none}
+.dot{position:absolute;border-radius:50%;background:var(--ink);will-change:transform,opacity;transition-property:transform,opacity}
+.replay{position:absolute;right:clamp(12px,2.9cqw,56px);bottom:clamp(12px,2cqw,40px);background:rgba(255,255,255,.9);border:1px solid var(--ink);border-radius:999px;padding:0 16px;height:44px;cursor:pointer;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.replay:hover{background:var(--ink);color:#fff}
+
+/* ---------- Works ---------- */
+.works-title{border-bottom:1px solid var(--ink);padding:40px var(--pad) 16px;display:flex;gap:12px;align-items:flex-start;font-size:13px;letter-spacing:.01em;line-height:1.2}
+.works-title h2{margin:0;font:inherit;display:inline-flex;gap:4px;align-items:flex-start}
+.works-title h2 i{width:4px;height:4px;border-radius:50%;background:var(--ink)}   /* the signature dot */
+.works-title span{color:var(--mute)}
+
+/* Project block — sized after design-seoul.com at 1440px wide */
+.wk{padding-top:100px}
+.wkTop{display:grid;grid-template-columns:clamp(150px,16.7vw,240px) minmax(0,1fr) auto;gap:8px 24px;align-items:start;padding:0 var(--pad);text-transform:uppercase}
+.wkName,.wkMore{all:unset;cursor:pointer;color:var(--ink-strong)}
+.wkName{font-size:13px;font-weight:700;line-height:1.2}
+.wkMore{font-size:12px;line-height:19.8px;min-height:44px;margin-top:-12px;display:inline-flex;align-items:center;white-space:nowrap}
+.wkName:hover,.wkMore:hover{text-decoration:underline;text-underline-offset:3px}
+.wkName:focus-visible,.wkMore:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wkMeta{font-size:12px;line-height:19.8px;color:rgba(0,0,0,.72)}
+.wkMeta b{color:var(--ink-strong);font-weight:700}
+
+/* Thumbnail strip: 394x492 tiles, 5px gap, runs off the right edge; drag or swipe sideways */
+.strip{display:flex;gap:5px;overflow-x:auto;padding:0 var(--pad);margin-top:51px;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:none;cursor:grab;user-select:none}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.slide{all:unset;box-sizing:border-box;flex:0 0 40.26vw;min-width:260px;aspect-ratio:773/435;position:relative;background:var(--tile);overflow:hidden;scroll-snap-align:start;cursor:inherit}
+.slide img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;transition:transform 900ms cubic-bezier(.2,.7,.2,1)}
+.slide:hover img{transform:scale(1.02)}
+.slide:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.allTile{position:relative;background:var(--tile-light);display:flex;flex-direction:column;justify-content:space-between;padding:22px;color:var(--ink);transition:background 300ms ease}
+.allTile:hover{background:var(--ink);color:#fff}
+.allCount{font-size:clamp(56px,6vw,96px);line-height:1;letter-spacing:-.03em}
+.allLabel{font-size:13px;text-transform:uppercase;letter-spacing:.02em}
+.wkLine{height:1px;background:#ABABAB;margin:100px 0 0 var(--pad)}
+
+/* ---------- About ---------- */
+.about{padding-bottom:110px}
+.abRow{display:grid;grid-template-columns:clamp(150px,16.7vw,240px) minmax(0,1fr);gap:8px 24px;padding:70px var(--pad) 0}
+.abLabel{font-size:13px;font-weight:700;line-height:1.2;color:var(--ink-strong);text-transform:uppercase}
+.abLead{margin:0;max-width:930px;font-size:clamp(18px,1.5625vw,30px);line-height:1.25;text-transform:uppercase;margin-top:-.2em}
+.abKo{margin:20px 0 0;max-width:640px;font-size:13px;line-height:1.7;color:var(--mute)}
+.abList{list-style:none;margin:0;padding:0;font-size:12px;line-height:19.8px;text-transform:uppercase}
+.abList li{display:grid;grid-template-columns:clamp(110px,10vw,180px) minmax(0,1fr) minmax(0,1fr);gap:4px 24px;padding:10px 0;border-top:1px solid var(--line-soft)}
+.abList li:last-child{border-bottom:1px solid var(--line-soft)}
+.abList .yr{color:var(--mute)}
+.abList b{color:var(--ink-strong);font-weight:700}
+.abTags{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:12px;line-height:19.8px;text-transform:uppercase}
+.abMail{font-size:12px;line-height:19.8px;text-transform:uppercase}
+
+/* ---------- Strip options (A / B / C) ---------- */
+.optBar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:4px;padding:4px;background:rgba(255,255,255,.96);border:1px solid var(--ink);border-radius:999px;font-size:12px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.optBar button{all:unset;cursor:pointer;padding:0 14px;height:36px;display:inline-flex;align-items:center;border-radius:999px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+.optBar button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.optBar button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.optNote{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:40;font-size:12px;color:var(--mute);background:rgba(255,255,255,.9);padding:2px 10px;white-space:nowrap}
+/* A: keep pulling at the end */
+.pullRing{display:none;position:absolute;right:22px;top:22px;width:clamp(64px,5vw,96px);text-align:center}
+body[data-opt="a"] .pullRing{display:block}
+.pullRing svg{width:100%;display:block;transform:rotate(-90deg)}
+.pullRing circle{fill:none;stroke:currentColor;stroke-width:2;opacity:.18}
+.pullRing circle.p{opacity:1;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--pull,0) * 100);transition:stroke-dashoffset 120ms linear}
+.pullRing em{display:block;margin-top:8px;font-style:normal;font-size:11px;line-height:1.4;letter-spacing:.02em}
+.allTile.pulling{background:var(--ink);color:#fff}
+/* B: countdown bar */
+.optToast{position:fixed;left:var(--pad);right:var(--pad);bottom:120px;z-index:45;display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;justify-content:space-between;background:var(--ink);color:#fff;padding:18px 24px;transform:translateY(20px);opacity:0;pointer-events:none;transition:all 300ms ease}
+.optToast.show{transform:none;opacity:1;pointer-events:auto}
+.optToast b{font-weight:700;letter-spacing:.02em}
+.optToast .num{display:inline-block;min-width:1.4em;font-size:28px;line-height:1;text-align:right}
+.optToast button{all:unset;cursor:pointer;border:1px solid #fff;border-radius:999px;padding:0 16px;height:40px;display:inline-flex;align-items:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.optToast button:hover{background:#fff;color:var(--ink)}
+.optToast .bar{position:absolute;left:0;bottom:0;height:3px;background:#fff;width:0}
+.optToast.show .bar{width:100%;transition:width 3s linear}
+/* C: the strip zooms open into the viewer */
+.zoomer{position:fixed;z-index:60;background:#ABABAB;overflow:hidden;transition:top 650ms cubic-bezier(.2,.7,.2,1),left 650ms cubic-bezier(.2,.7,.2,1),width 650ms cubic-bezier(.2,.7,.2,1),height 650ms cubic-bezier(.2,.7,.2,1),opacity 300ms ease}
+.zoomer img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* ---------- Footer bar ---------- */
+.footer{border-top:1px solid var(--ink);padding:32px var(--pad) 44px;display:flex;flex-direction:column;gap:16px;font-size:15px;letter-spacing:.01em}
+.footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+.footer .links{display:flex;gap:24px}
+.footer .links a{min-height:44px;display:inline-flex;align-items:center}
+.footer .info{font-size:14px;white-space:pre-wrap}
+
+/* ---------- Project viewer ---------- */
+.viewer{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
+.viewer.open{display:block}
+.vbar{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.95);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:8px var(--pad);border-bottom:1px solid var(--line-soft)}
+.vbar .info{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
+.vbar .name{font-size:16px;font-weight:600}
+.vbar .sub{color:var(--mute)}
+.close{background:none;border:1px solid var(--ink);border-radius:999px;padding:0 18px;height:44px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.close:hover{background:var(--ink);color:#fff}
+.pages{max-width:1600px;margin:0 auto;padding:0 clamp(0px,2vw,40px);display:flex;flex-direction:column}
+.pages img{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#EEE}
+.nextwrap{max-width:1600px;margin:0 auto;padding:0 var(--pad)}
+.nextp{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:56px 0 72px;border-top:1px solid var(--ink)}
+.nextp:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.nextp small{display:block;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:8px;font-size:13px}
+.nextp span{font-size:28px}
+
+@media (max-width:760px){.wkTop{grid-template-columns:1fr}.slide{flex-basis:72vw}
+  .abRow{grid-template-columns:1fr;padding-top:48px}.abList li{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#top">Park Hyo Jin</a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#works">Works</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="top" class="hero" aria-label="Intro">
+  <p class="rise r1">Creating meaningful brand identities through thoughtful design and visual storytelling.</p>
+  <div class="rise r2"><span>Selected works</span><span>Branding design</span><span>2026</span></div>
+  <div class="rise r3"><span>Park Hyo Jin</span><b>PORTFOLIO</b></div>
+  <div class="caption">— Brand designer Park Hyo Jin</div>
+  <div class="dots" role="img" aria-label="Hello."></div>
+  <button type="button" class="replay">Replay ↺</button>
+</section>
+
+<section id="works" aria-label="Selected works">
+  <div class="works-title"><h2>SELECTED WORKS<i aria-hidden="true"></i></h2><span id="workCount"></span></div>
+  <div id="workList"></div>
+</section>
+
+<section id="about" class="about" aria-label="About">
+  <div class="works-title"><h2>ABOUT<i aria-hidden="true"></i></h2></div>
+  <div class="abRow">
+    <span class="abLabel">Park Hyo Jin</span>
+    <div>
+      <p class="abLead">Creating meaningful brand identities through thoughtful design and visual storytelling.</p>
+      <p class="abKo">브랜드의 의미를 담은 아이덴티티를 설계하고, 로고부터 패키지·인쇄·디지털 채널까지 하나의 시각 언어로 확장합니다.</p>
+    </div>
+  </div>
+  <div class="abRow">
+    <span class="abLabel">Projects</span>
+    <ul class="abList" id="abProjects"></ul>
+  </div>
+  <div class="abRow">
+    <span class="abLabel">Capabilities</span>
+    <ul class="abTags" id="abCaps"></ul>
+  </div>
+  <div class="abRow">
+    <span class="abLabel">Contact</span>
+    <a class="abMail" href="mailto:099ca@naver.com">E. 099ca@naver.com ↗</a>
+  </div>
+</section>
+
+<footer id="contact" class="footer">
+  <div class="row">
+    <span>PARK HYO JIN. © 2026 ALL RIGHTS RESERVED.</span>
+    <div class="links"><a href="mailto:099ca@naver.com">EMAIL ↗</a><a href="#top">BACK TO TOP ↑</a></div>
+  </div>
+  <span class="info">N. PARK HYO JIN   R. BRAND DESIGNER   E. 099ca@naver.com</span>
+</footer>
+
+<div class="optNote" id="optNote"></div>
+<div class="optBar" role="group" aria-label="Strip options">
+  <button type="button" data-m="a">A · 끝에서 더 당기기</button>
+  <button type="button" data-m="b">B · 넘기면 3초 뒤 이동</button>
+  <button type="button" data-m="c">C · 넘기면 바로 확대</button>
+</div>
+<div class="optToast" id="optToast" role="status" aria-live="polite">
+  <span><b id="optTitle"></b> 전체 페이지로 이동합니다</span>
+  <span class="num" id="optNum">3</span>
+  <button type="button" id="optCancel">계속 둘러보기</button>
+  <i class="bar"></i>
+</div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Project">
+  <div class="vbar">
+    <div class="info"><span class="name" id="vName"></span><span class="sub" id="vPeriod"></span><span class="sub" id="vCount"></span></div>
+    <button type="button" class="close" id="vClose">Close ✕</button>
+  </div>
+  <div class="pages" id="vPages"></div>
+  <div class="nextwrap">
+    <button type="button" class="nextp" id="vNext"><small>Next project</small><span id="vNextName"></span></button>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   PROJECTS — edit everything about the work list here.
+   photos   : big photos shown first in the strip (cropped to fill the tile)
+   pages    : every presentation page, in order (shown whole on grey; all of them in the viewer)
+   stripPages: how many of those pages also appear in the strip
+   ===================================================================== */
+function seq(prefix, n) {
+  var out = [];
+  for (var i = 1; i <= n; i++) out.push('images/' + prefix + '-' + (i < 10 ? '0' + i : i) + '.jpg');
+  return out;
+}
+var PROJECTS = [
+  { title: 'THE HANOK HERITAGE', client: 'The Hanok Heritage',
+    scope: 'Brand renewal — Package — Print — Digital — SNS', info: 'Branding · Hotel · 2024 – Present', period: '2024 – Present',
+    photos: ['images/card-hanok-a.jpg', 'images/card-hanok-b.jpg'], pages: seq('hanok', 19), stripPages: 6 },
+  { title: 'KONA I', client: 'KONA I',
+    scope: 'Card — SNS — Email — Print — App promotion', info: 'Branding · In-house · 2023 – Present', period: '2023 – Present',
+    photos: ['images/card-kona.jpg'], pages: seq('kona', 8), stripPages: 7 },
+  { title: 'CHARACTER DESIGN', client: 'Buri & Onbit',
+    scope: 'Character design — Goods — Emoticon', info: 'Character · Emoticon · Apr. 2023', period: 'Apr. 2023',
+    photos: ['images/card-buri-a.jpg'], pages: seq('buri', 2), stripPages: 2 }
+];
+
+/* ---------- Hero: dotted "Hello." that scatters away, then the cover rises in ---------- */
+(function () {
+  var hero = document.querySelector('.hero');
+  var layer = hero.querySelector('.dots');
+  var GRID = 14, HS = 400, S = 11, WORD = 'Hello.';
+  var cq = function (v) { return (v * 100 / 1920).toFixed(3) + 'cqw'; };
+  var timers = [], dots = [];
+
+  function rndGen(seed) {
+    return function () {
+      seed = (seed + 0x6D2B79F5) >>> 0;
+      var t = seed;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function build() {
+    var rnd = rndGen(20261203);
+    var c = document.createElement('canvas'), ctx = c.getContext('2d');
+    var font = '700 ' + HS + 'px Pretendard, Apple SD Gothic Neo, Helvetica Neue, Arial, sans-serif';
+    ctx.font = font;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = (-HS * 0.03) + 'px';
+    var w = Math.ceil(ctx.measureText(WORD).width + HS * 0.2), h = Math.ceil(HS * 1.5);
+    c.width = w; c.height = h;
+    ctx.font = font;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = (-HS * 0.03) + 'px';
+    ctx.fillText(WORD, HS * 0.05, HS * 1.1);
+    var data = ctx.getImageData(0, 0, w, h).data;
+    var raw = [], minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    for (var y = GRID / 2; y < h; y += GRID) {
+      for (var x = GRID / 2; x < w; x += GRID) {
+        if (data[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 110) {
+          raw.push({ x: x, y: y });
+          minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+          minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+        }
+      }
+    }
+    var bw = maxX - minX, bh = maxY - minY;
+    var offX = 960 - (minX + bw / 2), offY = 470 - (minY + bh / 2);
+    layer.innerHTML = '';
+    dots = raw.map(function (p) {
+      var px = p.x + offX, py = p.y + offY;
+      var ang = Math.atan2(py - 470, px - 960) + (rnd() - 0.5) * 0.9;
+      var dist = 260 + rnd() * 900;
+      var el = document.createElement('span');
+      el.className = 'dot';
+      el.style.left = cq(px - S / 2); el.style.top = cq(py - S / 2);
+      el.style.width = el.style.height = cq(S);
+      layer.appendChild(el);
+      return {
+        el: el,
+        sweep: (px - (minX + offX)) / Math.max(1, bw) + rnd() * 0.06,
+        vx: Math.cos(ang) * dist, vy: Math.sin(ang) * dist - rnd() * 60,
+        k: 0.25 + rnd() * 0.6,
+        delay: Math.round(rnd() * 380), dur: Math.round(1100 + rnd() * 900)
+      };
+    });
+  }
+
+  function set(d, tf, op, dur, delay, ease) {
+    var s = d.el.style;
+    s.transitionDuration = dur + 'ms';
+    s.transitionDelay = delay + 'ms';
+    s.transitionTimingFunction = ease;
+    s.transform = tf; s.opacity = op;
+  }
+
+  function phase(name) {
+    hero.classList.toggle('hello', name === 'hello');
+    hero.classList.toggle('away', name === 'away');
+    dots.forEach(function (d) {
+      if (name === 'pre') set(d, 'translate(0,0) scale(0)', 0, 0, 0, 'linear');
+      else if (name === 'hello') set(d, 'translate(0,0) scale(1)', 1, 320, Math.round(d.sweep * 1500), 'cubic-bezier(.22,.8,.18,1)');
+      else set(d, 'translate(' + cq(d.vx) + ',' + cq(d.vy) + ') scale(' + d.k.toFixed(2) + ')', 0, d.dur, d.delay, 'cubic-bezier(.15,.6,.25,1)');
+    });
+  }
+
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    phase('pre');
+    void layer.offsetWidth; // apply the start state before animating
+    timers.push(setTimeout(function () { phase('hello'); }, 120));
+    timers.push(setTimeout(function () { phase('away'); }, 2500));
+  }
+
+  hero.querySelector('.replay').addEventListener('click', play);
+  var start = function () { build(); play(); };
+  if (document.fonts && document.fonts.load) document.fonts.load('700 60px Pretendard').then(start, start);
+  else start();
+})();
+
+/* ---------- Works list, thumbnail strips, full-screen viewer ---------- */
+(function () {
+  var list = document.getElementById('workList');
+  var viewer = document.getElementById('viewer');
+  var current = 0, lastOpener = null;
+  var pad2 = function (n) { return n < 10 ? '0' + n : '' + n; };
+  document.getElementById('workCount').textContent = '(' + pad2(PROJECTS.length) + ')';
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  PROJECTS.forEach(function (p, i) {
+    var wk = el('article', 'wk'); wk.setAttribute('aria-label', p.title);
+
+    var top = el('div', 'wkTop');
+    var name = el('button', 'wkName', p.title); name.type = 'button';
+    var meta = el('div', 'wkMeta');
+    var c = el('div'); var b = el('b', null, 'Client :'); c.appendChild(b); c.appendChild(document.createTextNode(' ' + p.client));
+    meta.appendChild(c); meta.appendChild(el('div', null, p.scope)); meta.appendChild(el('div', null, p.info));
+    var more = el('button', 'wkMore', 'View project →'); more.type = 'button';
+    top.appendChild(name); top.appendChild(meta); top.appendChild(more);
+    wk.appendChild(top);
+
+    var strip = el('div', 'strip');
+    var tiles = p.photos.map(function (src) { return { src: src, fit: 'cover' }; })
+      .concat(p.pages.slice(0, p.stripPages).map(function (src) { return { src: src, fit: 'contain' }; }));
+    tiles.forEach(function (t, k) {
+      var s = el('button', 'slide'); s.type = 'button';
+      s.setAttribute('aria-label', 'Open ' + p.client + ' — image ' + (k + 1));
+      var img = el('img'); img.src = t.src; img.alt = ''; img.loading = 'lazy'; img.draggable = false; img.style.objectFit = t.fit;
+      s.appendChild(img); strip.appendChild(s);
+    });
+    var all = el('button', 'slide allTile'); all.type = 'button';
+    all.appendChild(el('span', 'allCount', String(p.pages.length)));
+    all.appendChild(el('span', 'allLabel', 'View all ' + p.pages.length + ' pages →'));
+    strip.appendChild(all);
+    wk.appendChild(strip);
+    wk.appendChild(el('div', 'wkLine'));
+    list.appendChild(wk);
+
+    // open the viewer from the name, the link, or any tile (but not at the end of a drag)
+    var opener = function (e) { if (strip.dataset.moved === '1') return; open(i, e.currentTarget); };
+    name.addEventListener('click', opener);
+    more.addEventListener('click', opener);
+    strip.querySelectorAll('.slide').forEach(function (s) { s.addEventListener('click', opener); });
+
+    // mouse drag scrolls the strip sideways (touch and trackpads scroll natively)
+    var drag = null;
+    strip.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      drag = { x: e.clientX, left: strip.scrollLeft };
+      strip.dataset.moved = '0';
+    });
+    strip.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 6) { strip.dataset.moved = '1'; strip.classList.add('drag'); }
+      strip.scrollLeft = drag.left - dx;
+    });
+    var end = function () {
+      if (!drag) return;
+      drag = null; strip.classList.remove('drag');
+      setTimeout(function () { strip.dataset.moved = '0'; }, 0);
+    };
+    strip.addEventListener('pointerup', end);
+    strip.addEventListener('pointerleave', end);
+  });
+
+  // About: project timeline + capabilities, both built from PROJECTS so they stay in sync
+  var abList = document.getElementById('abProjects');
+  PROJECTS.forEach(function (p) {
+    var li = el('li');
+    li.appendChild(el('span', 'yr', p.period));
+    li.appendChild(el('b', null, p.title));
+    li.appendChild(el('span', null, p.info.split(' · ').slice(0, 2).join(' · ')));
+    abList.appendChild(li);
+  });
+  var caps = [];
+  PROJECTS.forEach(function (p) {
+    p.scope.split(' — ').forEach(function (s) { if (caps.indexOf(s) < 0) caps.push(s); });
+  });
+  var abCaps = document.getElementById('abCaps');
+  caps.forEach(function (s) { abCaps.appendChild(el('li', null, s)); });
+
+  function open(i, from) {
+    current = i;
+    if (from) lastOpener = from;
+    var p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
+    document.getElementById('vName').textContent = p.title;
+    document.getElementById('vPeriod').textContent = p.period;
+    document.getElementById('vCount').textContent = p.pages.length + ' pages';
+    document.getElementById('vNextName').textContent = next.title + ' →';
+    viewer.setAttribute('aria-label', p.title);
+    var pages = document.getElementById('vPages');
+    pages.innerHTML = '';
+    p.pages.forEach(function (src, k) {
+      var img = el('img'); img.src = src; img.loading = 'lazy'; img.alt = p.title + ' — page ' + (k + 1);
+      pages.appendChild(img);
+    });
+    viewer.classList.add('open');
+    viewer.scrollTop = 0;
+    document.body.classList.add('lock');
+    document.getElementById('vClose').focus();
+  }
+  function close() {
+    viewer.classList.remove('open');
+    document.body.classList.remove('lock');
+    if (lastOpener) lastOpener.focus();
+  }
+  window.__openProject = open;
+  document.getElementById('vClose').addEventListener('click', close);
+  document.getElementById('vNext').addEventListener('click', function () { open((current + 1) % PROJECTS.length); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && viewer.classList.contains('open')) close(); });
+})();
+
+/* ---------- Strip options: how sideways browsing pushes people into the full viewer ---------- */
+(function () {
+  var NOTES = {
+    a: '띠 끝에서 계속 넘기면 원이 차오르고, 다 차면 전체 보기로 들어가요',
+    b: '띠를 40% 넘기면 아래에 안내가 뜨고 3초 뒤 전체 보기로 이동해요 (취소 가능)',
+    c: '띠를 절반쯤 넘기면 보던 썸네일이 화면 가득 커지며 전체 보기로 들어가요'
+  };
+  var bar = document.querySelector('.optBar'), note = document.getElementById('optNote');
+  var toast = document.getElementById('optToast'), viewer = document.getElementById('viewer');
+  var strips = [].slice.call(document.querySelectorAll('.strip'));
+  var state = strips.map(function () { return { pull: 0, armed: true, decay: null }; });
+  var MODE = (location.hash.match(/opt=([abc])/) || [])[1] || 'a';
+  var tick = null, pending = null;
+
+  function progress(s) { var m = s.scrollWidth - s.clientWidth; return m > 0 ? s.scrollLeft / m : 1; }
+  function atEnd(s) { return s.scrollLeft >= s.scrollWidth - s.clientWidth - 2; }
+
+  function stopCountdown() { clearInterval(tick); tick = null; pending = null; toast.classList.remove('show'); }
+  function resetAll() {
+    stopCountdown();
+    strips.forEach(function (s, i) { state[i].armed = true; setPull(i, 0); });
+  }
+  function setMode(m) {
+    MODE = m; document.body.dataset.opt = m; note.textContent = NOTES[m];
+    bar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.m === m)); });
+    history.replaceState(null, '', '#opt=' + m);
+    resetAll();
+  }
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
+
+  function setPull(i, v) {
+    var st = state[i], all = strips[i].querySelector('.allTile');
+    st.pull = Math.max(0, Math.min(1, v));
+    all.style.setProperty('--pull', st.pull.toFixed(3));
+    all.classList.toggle('pulling', st.pull > 0);
+    if (st.pull >= 1 && st.armed) { st.armed = false; enter(i, false); }
+  }
+  function bump(i, d) {
+    var st = state[i];
+    if (!st.armed) return;
+    setPull(i, st.pull + d / 600);
+    clearTimeout(st.decay);
+    st.decay = setTimeout(function () { if (st.armed) setPull(i, 0); }, 700);
+  }
+
+  function countdown(i) {
+    var n = 3;
+    pending = i;
+    document.getElementById('optTitle').textContent = PROJECTS[i].title;
+    document.getElementById('optNum').textContent = n;
+    toast.classList.remove('show'); void toast.offsetWidth; toast.classList.add('show');
+    clearInterval(tick);
+    tick = setInterval(function () {
+      n -= 1;
+      document.getElementById('optNum').textContent = n;
+      if (n <= 0) { var k = pending; stopCountdown(); enter(k, false); }
+    }, 1000);
+  }
+  document.getElementById('optCancel').addEventListener('click', stopCountdown);
+
+  function enter(i, zoom) {
+    var s = strips[i];
+    if (!zoom) { window.__openProject(i, s); return; }
+    // grow the tile nearest the middle of the screen into a full-screen layer, then hand over to the viewer
+    var tiles = [].slice.call(s.querySelectorAll('.slide img')), mid = window.innerWidth / 2, best = tiles[0], bd = 1e9;
+    tiles.forEach(function (im) { var r = im.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (r.right > 0 && r.left < window.innerWidth && d < bd) { bd = d; best = im; } });
+    var r = best.getBoundingClientRect();
+    var z = document.createElement('div'); z.className = 'zoomer';
+    z.style.left = r.left + 'px'; z.style.top = r.top + 'px'; z.style.width = r.width + 'px'; z.style.height = r.height + 'px';
+    var im = document.createElement('img'); im.src = best.src; im.alt = ''; im.style.objectFit = best.style.objectFit || 'cover';
+    z.appendChild(im); document.body.appendChild(z);
+    void z.offsetWidth;
+    z.style.left = '0px'; z.style.top = '0px'; z.style.width = window.innerWidth + 'px'; z.style.height = window.innerHeight + 'px';
+    setTimeout(function () {
+      window.__openProject(i, s);
+      z.style.opacity = '0';
+      setTimeout(function () { z.remove(); }, 320);
+    }, 680);
+  }
+
+  strips.forEach(function (s, i) {
+    // A: extra sideways movement once the strip is already at its end
+    s.addEventListener('wheel', function (e) {
+      if (MODE !== 'a') return;
+      var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (dx > 0 && atEnd(s)) { e.preventDefault(); bump(i, dx); }
+    }, { passive: false });
+    var last = null;
+    s.addEventListener('pointerdown', function (e) { last = e.clientX; });
+    window.addEventListener('pointermove', function (e) {
+      if (last === null || MODE !== 'a') return;
+      var d = last - e.clientX; last = e.clientX;
+      if (d > 0 && atEnd(s)) bump(i, d * 2);
+    });
+    window.addEventListener('pointerup', function () { last = null; });
+    var tx = null;
+    s.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    s.addEventListener('touchmove', function (e) {
+      if (MODE !== 'a' || tx === null) return;
+      var d = tx - e.touches[0].clientX; tx = e.touches[0].clientX;
+      if (d > 0 && atEnd(s)) bump(i, d * 2);
+    }, { passive: true });
+
+    // B and C: a scroll threshold
+    s.addEventListener('scroll', function () {
+      var p = progress(s), st = state[i];
+      if (p < 0.15) st.armed = true;
+      if (!st.armed || viewer.classList.contains('open')) return;
+      if (MODE === 'b' && p > 0.4) { st.armed = false; countdown(i); }
+      if (MODE === 'c' && p > 0.45) { st.armed = false; enter(i, true); }
+    });
+  });
+
+  // after the viewer closes, send the strip back to the start so it can trigger again
+  new MutationObserver(function () {
+    if (viewer.classList.contains('open')) { stopCountdown(); return; }
+    strips.forEach(function (s, i) { if (!state[i].armed) { s.scrollLeft = 0; state[i].armed = true; setPull(i, 0); } });
+  }).observe(viewer, { attributes: true, attributeFilter: ['class'] });
+
+  setMode(MODE);
+})();
+</script>
+</body>
+</html>
