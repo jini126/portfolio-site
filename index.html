@@ -130,10 +130,16 @@ button{font:inherit;color:inherit}
 .vInfo p:last-child,.vEnd p:last-child{margin-bottom:0}
 .vLabel{text-transform:uppercase}
 .vEnd{padding:150px var(--vside) 0}
-.vRows{display:flex;flex-direction:column}
-.vRow{display:grid;grid-template-columns:1fr}
+.vRows{display:flex;flex-direction:column;gap:calc(29.7px + 1.29vw)}   /* space between pages, measured on studiofnt.com: 36px @434 · 43px @1024 · 48px @1440 */
+.vRow{display:grid;grid-template-columns:1fr;gap:calc(16px + .69vw)}   /* side by side: 2rem on studiofnt.com */
+/* images fade up as they scroll into view (same timing as studiofnt.com) */
+.reveal{transition:transform 1s ease-in-out,opacity .8s ease-in-out}
+.reveal.below{opacity:0;transform:translateY(40px)}
+@media (prefers-reduced-motion:reduce){.reveal,.reveal.below{transition:none;opacity:1;transform:none}}
 .vRow.n2{grid-template-columns:repeat(2,1fr)}.vRow.n3{grid-template-columns:repeat(3,1fr)}.vRow.n4{grid-template-columns:repeat(4,1fr)}
 .vRow img{height:100%;object-fit:cover}
+.vRow video{width:100%;height:auto;display:block;background:#fff}   /* motion pages (.mp4), playing on a loop */
+.slide video{width:100%;height:100%;display:block;pointer-events:none}
 .nextwrap{padding:clamp(80px,8vw,150px) var(--pad) 0}
 .nextp{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:40px 0 72px;border-top:1px solid #E0E0E0;text-align:center}
 .nextp:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
@@ -218,7 +224,10 @@ function seq(prefix, n) {
 var PROJECTS = [
   { title: 'THE HANOK HERITAGE', client: 'The Hanok Heritage',
     scope: 'Brand renewal — Package — Print — Digital — SNS', info: 'Branding · Hotel · 2024 – Present', period: '2024 – Present', role: 'Planning & Design',
-    photos: ['images/card-hanok-a.jpg', 'images/card-hanok-b.jpg'], pages: seq('hanok', 19), stripPages: 6,
+    photos: ['images/hanok-01.jpg'], stripPages: 6,   // Figma page 1 opens the viewer; the rest follow in Figma order
+    showPhotos: true,   // this project shows its real pages even while SHOW_PHOTOS is false
+    // 19 pages from Figma (더한옥 홈페이지_hj · 300:374); page 11 is the membership-card motion (loops like a GIF)
+    pages: seq('hanok', 19).slice(1).map(function (s) { return s === 'images/hanok-11.jpg' ? 'images/hanok-11.mp4' : s; }),
     overview: ['‘더한옥헤리티지’는 대한민국 장인들과 함께 전통 한옥의 가치를 현대적으로 재해석한 프리미엄 호텔 브랜드입니다. 약 102,000평의 국내 최대 부지 위에 프라이빗 한옥 독채와 호텔을 조성해, 시대를 뛰어넘는 휴식을 제안합니다.'],
     credits: [['Client', 'The Hanok Heritage'], ['Period', '2024 – Present'], ['Role', 'Brand Designer · Planning & Design']] },
   { title: 'KONA I', client: 'KONA I',
@@ -236,7 +245,7 @@ var PROJECTS = [
 /* ---------- Works list, thumbnail strips, full-screen viewer ---------- */
 (function () {
   var list = document.getElementById('workList');
-  var viewer = document.getElementById('viewer');
+  var viewer = document.getElementById('viewer'), revealIO = null;
   var current = 0, lastOpener = null;
   var pad2 = function (n) { return n < 10 ? '0' + n : '' + n; };
   document.getElementById('workCount').textContent = '(' + pad2(PROJECTS.length) + ')';
@@ -268,7 +277,7 @@ var PROJECTS = [
       var s = el('button', 'slide'); s.type = 'button';
       s.setAttribute('aria-label', 'Open ' + p.client + ' — image ' + (k + 1));
       var img;
-      if (SHOW_PHOTOS) { img = el('img'); img.src = t.src; img.alt = ''; img.loading = 'lazy'; img.draggable = false; img.style.objectFit = t.fit; }
+      if (SHOW_PHOTOS || p.showPhotos) { img = media(t.src, ''); img.draggable = false; img.style.objectFit = t.fit; }
       else img = el('span', 'ph');
       var tag = el('span', 'vmTag'); tag.setAttribute('aria-hidden', 'true');
       tag.appendChild(el('span', null, 'VIEW MORE')); tag.appendChild(el('span', null, '→'));
@@ -300,9 +309,20 @@ var PROJECTS = [
     slides.forEach(function (sl) { sl.addEventListener('click', opener); });
   });
 
-  function img(src, alt) {
-    if (!SHOW_PHOTOS) return el('div', 'ph');
+  // a page is a photo, or an .mp4 that plays by itself, silent, on a loop (like a GIF, but sharper)
+  function media(src, alt) {
+    if (/\.mp4$/i.test(src)) {
+      var v = el('video'); v.src = src; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('preload', 'metadata');
+      v.setAttribute('aria-label', alt); v.disablePictureInPicture = true;
+      return v;
+    }
     var m = el('img'); m.src = src; m.alt = alt; m.loading = 'lazy'; return m;
+  }
+  var showFor = function (p) { return SHOW_PHOTOS || !!(p && p.showPhotos); };
+  function img(src, alt) {
+    if (!showFor(PROJECTS[current])) return el('div', 'ph');
+    return media(src, alt);
   }
 
   function open(i, from) {
@@ -337,6 +357,18 @@ var PROJECTS = [
       rowsBox.appendChild(row);
     });
 
+    // fade-up reveal: a picture waits 40px low and transparent until it reaches the viewport
+    if (revealIO) revealIO.disconnect();
+    if ('IntersectionObserver' in window) {
+      revealIO = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.remove('below'); revealIO.unobserve(e.target); }
+        });
+      }, { root: viewer, threshold: 0 });
+      viewer.querySelectorAll('#vHero > *, .vRow > *').forEach(function (m) {
+        m.classList.add('reveal', 'below'); revealIO.observe(m);
+      });
+    }
     viewer.classList.add('open');
     viewer.scrollTop = 0;
     document.body.classList.add('lock');
