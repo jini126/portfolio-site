@@ -246,7 +246,7 @@ var PROJECTS = [
     credits: [['Client', 'KONA I'], ['Period', '2023 – Present'], ['Role', 'Brand Designer · Planning & Design']] },
   { title: 'SAEROGOCHIM', client: 'Cheongju City',
     scope: 'Branding — App — Graphic system', info: 'Branding · Public · 2024 – 2025', period: 'Sep. 2024 – Mar. 2025', role: 'Planning & Design',
-    photos: ['images/saero-01.jpg'], pages: seq('saero', 6).slice(1), stripPages: 5,   // page 1 (the truck) is the cover; the viewer shows pages 2–6 (Figma 2026 · 1301:18727)
+    photos: ['images/saero-01.jpg'], pages: seq('saero', 6).slice(1).map(function (s) { return /saero-02\.jpg$/.test(s) ? 'images/saero-logo-loop.mp4' : s; }), stripPages: 5,   // page 1 (the truck) is the cover; the viewer shows pages 2–6 (Figma 2026 · 1301:18727); page 2 is the logo motion (line trace, loops like a GIF)
     showPhotos: true,   // shows its real pages even while SHOW_PHOTOS is false
     overview: [
       '새로고침은 청주시의 자원순환 정책과 시민 참여 서비스를 하나로 통합한 자원순환 종합 플랫폼입니다. 분리배출 안내, 대형폐기물 배출, 친환경 활동에 따른 보상 등 다양한 서비스를 통해 시민의 일상 속 자원순환 실천을 유도하고, 지속 가능한 자원순환 문화를 조성하고자 합니다.',
