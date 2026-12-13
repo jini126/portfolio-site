@@ -244,15 +244,15 @@ var PROJECTS = [
     photos: ['images/card-kona.jpg'], pages: seq('kona', 8), stripPages: 7,
     overview: ['코나아이의 브랜드 아이덴티티를 기반으로 온·오프라인 접점을 잇는 통합 브랜드 디자인을 전개했습니다. 인스타그램 콘텐츠와 이메일, 사내 포스터, 실물 카드까지 브랜드 메시지가 일관되게 전달되도록 시각 자산을 확장했습니다.'],
     credits: [['Client', 'KONA I'], ['Period', '2023 – Present'], ['Role', 'Brand Designer · Planning & Design']] },
-  { title: 'SAEROGOCHIM', client: 'Cheongju City',
-    scope: 'Branding — App — Graphic system', info: 'Branding · Public · 2024 – 2025', period: 'Sep. 2024 – Mar. 2025', role: 'Planning & Design',
-    photos: ['images/saero-01.jpg'], pages: seq('saero', 6).slice(1).map(function (s) { return /saero-02\.jpg$/.test(s) ? 'images/saero-logo-loop.mp4' : s; }), stripPages: 5,   // page 1 (the truck) is the cover; the viewer shows pages 2–6 (Figma 2026 · 1301:18727); page 2 is the logo motion (line trace, loops like a GIF)
+  { title: 'SAEROGOCHIM', client: 'Cheongju City (via KONA I)',
+    scope: 'Branding — App — Graphic system', info: 'Branding · In-house · 2026', period: 'Dec. 2026', role: 'Planning & Design',
+    photos: ['images/saero-01.jpg?v=2'], pages: seq('saero', 6).slice(1).map(function (s) { return /saero-02\.jpg$/.test(s) ? 'images/saero-logo-loop.mp4?v=2' : /saero-05\.jpg$/.test(s) ? 'images/saero-keygraphics-loop.mp4?v=2' : s + '?v=2'; }), stripPages: 5,   // page 1 (the truck) is the cover; the viewer shows pages 2–6 (Figma 2026 · 1301:18727); page 2 is the logo motion (line trace), page 5 the key graphics taking turns; both loop like a GIF. All at 3840px; ?v=2 skips the old 1920px copies in caches
     showPhotos: true,   // shows its real pages even while SHOW_PHOTOS is false
     overview: [
       '새로고침은 청주시의 자원순환 정책과 시민 참여 서비스를 하나로 통합한 자원순환 종합 플랫폼입니다. 분리배출 안내, 대형폐기물 배출, 친환경 활동에 따른 보상 등 다양한 서비스를 통해 시민의 일상 속 자원순환 실천을 유도하고, 지속 가능한 자원순환 문화를 조성하고자 합니다.',
       '‘버리는 습관을 새로고침’이라는 브랜드 메시지를 바탕으로, 순환을 상징하는 화살표를 활용해 브랜드 아이덴티티를 구축했습니다. 워드마크의 조형적 특징을 앱 아이콘과 키 그래픽으로 확장하여 플랫폼의 다양한 기능을 일관된 시각 언어로 표현했습니다.',
       '또한 대형폐기물 배출 스티커, 수거 차량, 옥외 광고 등 시민의 일상과 맞닿는 다양한 접점으로 브랜드 아이덴티티를 확장해 온·오프라인을 아우르는 일관된 브랜드 경험을 설계했습니다.'],
-    credits: [['Client', 'Cheongju City'], ['Period', 'Sep. 2024 – Mar. 2025'], ['Role', 'Brand Designer · Planning & Design']] },
+    credits: [['Client', 'Cheongju City (via KONA I)'], ['Period', 'Dec. 2026'], ['Role', 'Brand Designer · Planning & Design']] },
   { title: 'CHARACTER DESIGN', client: 'Buri & Onbit',
     scope: 'Character design — Goods — Emoticon', info: 'Character · Emoticon · Apr. 2023', period: 'Apr. 2023', role: 'Character Design',
     photos: ['images/card-buri-a.jpg'], pages: seq('buri', 2), stripPages: 2,
@@ -329,7 +329,7 @@ var PROJECTS = [
 
   // a page is a photo, or an .mp4 that plays by itself, silent, on a loop (like a GIF, but sharper)
   function media(src, alt) {
-    if (/\.mp4$/i.test(src)) {
+    if (/\.mp4(\?|$)/i.test(src)) {
       var v = el('video'); v.src = src; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('preload', 'metadata');
       v.setAttribute('aria-label', alt); v.disablePictureInPicture = true;
