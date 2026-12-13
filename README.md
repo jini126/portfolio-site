@@ -11,6 +11,7 @@ portfolio-site/
 │   ├─ hanok-01~19.jpg  ← 더한옥헤리티지 포트폴리오 페이지 (뷰어에서 전부 보임)
 │   ├─ kona-01~08.jpg   ← 코나아이
 │   ├─ saero-01~06.jpg  ← 새로고침 (01은 표지, 뷰어에는 02~06)
+│   ├─ grandeur-01~06.jpg  ← 그랜저 스마트카드키 (01은 표지, 뷰어에는 02~06)
 │   └─ buri-01~02.jpg   ← 캐릭터 디자인
 └─ fonts/              ← Pretendard Regular / SemiBold / Bold
 ```
