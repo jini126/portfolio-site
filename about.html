@@ -96,12 +96,14 @@ button{font:inherit;color:inherit}
 .abRow{display:grid;grid-template-columns:clamp(150px,16.7vw,240px) minmax(0,1fr);gap:8px 24px;padding:70px var(--pad) 0}
 .abLabel{font-size:13px;font-weight:700;line-height:1.2;color:var(--ink-strong);text-transform:uppercase}
 .abLead{margin:0;max-width:930px;font-size:clamp(18px,1.5625vw,30px);line-height:1.25;text-transform:uppercase;margin-top:-.2em}
-.abKo{margin:20px 0 0;max-width:640px;font-size:13px;line-height:1.7;color:var(--mute)}
+.abKo{margin:20px 0 0;max-width:930px;font-size:13px;line-height:1.7;color:var(--mute)}
 .abList{list-style:none;margin:0;padding:0;font-size:12px;line-height:19.8px;text-transform:uppercase}
 .abList li{display:grid;grid-template-columns:clamp(110px,10vw,180px) minmax(0,1fr) minmax(0,1fr);gap:4px 24px;padding:10px 0;border-top:1px solid var(--line-soft)}
 .abList li:last-child{border-bottom:1px solid var(--line-soft)}
 .abList .yr{color:var(--mute)}
 .abList b{color:var(--ink-strong);font-weight:700}
+.abLabel small{display:block;margin-top:6px;font-weight:400;color:var(--mute)}
+.abCaps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:6px 24px;font-size:12px;line-height:19.8px;text-transform:uppercase}
 .abTags{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:12px;line-height:19.8px;text-transform:uppercase}
 .abMail{font-size:12px;line-height:19.8px;text-transform:uppercase}
 
@@ -134,7 +136,7 @@ button{font:inherit;color:inherit}
 .nextp span{font-size:28px}
 
 @media (max-width:760px){.wkTop{grid-template-columns:1fr}.slide{flex-basis:72vw}
-  .abRow{grid-template-columns:1fr;padding-top:48px}.abList li{grid-template-columns:1fr}}
+  .abRow{grid-template-columns:1fr;padding-top:48px}.abList li{grid-template-columns:1fr}.abCaps{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
 </style>
 </head>
 <body>
@@ -148,19 +150,25 @@ button{font:inherit;color:inherit}
 <section id="about" class="about" aria-label="About">
   <div class="works-title"><h2>ABOUT<i aria-hidden="true"></i></h2></div>
   <div class="abRow">
-    <span class="abLabel">Park Hyo Jin</span>
+    <span class="abLabel">Park Hyo Jin<small>Brand Designer</small></span>
     <div>
-      <p class="abLead">Creating meaningful brand identities through thoughtful design and visual storytelling.</p>
-      <p class="abKo">브랜드의 의미를 담은 아이덴티티를 설계하고, 로고부터 패키지·인쇄·디지털 채널까지 하나의 시각 언어로 확장합니다.</p>
+      <p class="abLead">I design brand identities and bring them to life across touchpoints.</p>
+      <p class="abKo">브랜드의 본질을 시각 언어로 구체화하고, 다양한 접점에서 일관된 브랜드 경험을 설계합니다. 아이덴티티 개발부터 패키지, 디지털 콘텐츠, 웹 디자인까지 브랜드의 구축과 확장, 지속적인 운영을 아우르는 디자인을 전개합니다.</p>
     </div>
   </div>
   <div class="abRow">
-    <span class="abLabel">Projects</span>
+    <span class="abLabel">Experience</span>
+    <ul class="abList">
+      <li><span class="yr">Sep. 2023 – Present</span><b>KONA I</b><span>Brand Designer</span></li>
+    </ul>
+  </div>
+  <div class="abRow">
+    <span class="abLabel">Selected Projects</span>
     <ul class="abList" id="abProjects"></ul>
   </div>
   <div class="abRow">
     <span class="abLabel">Capabilities</span>
-    <ul class="abTags" id="abCaps"></ul>
+    <ul class="abCaps" id="abCaps"></ul>
   </div>
   <div class="abRow">
     <span class="abLabel">Contact</span>
@@ -204,17 +212,20 @@ var PROJECTS = [
 (function () {
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var abList = document.getElementById('abProjects');
-  PROJECTS.forEach(function (p) {
+  [['2024 – Present', 'The Hanok Heritage', 'Hospitality'],
+   ['2023 – Present', 'KONA I', 'Corporate'],
+   ['Feb. 2025', 'Saerogochim', 'Identity'],
+   ['Apr. 2025', 'Grandeur Smart Card Key', 'Product'],
+   ['Apr. 2023', 'Character Design', 'Character']].forEach(function (r) {
     var li = el('li');
-    li.appendChild(el('span', 'yr', p.period));
-    li.appendChild(el('b', null, p.title));
-    li.appendChild(el('span', null, p.info.split(' · ').slice(0, 2).join(' · ')));
+    li.appendChild(el('span', 'yr', r[0]));
+    li.appendChild(el('b', null, r[1]));
+    li.appendChild(el('span', null, r[2]));
     abList.appendChild(li);
   });
-  var caps = [];
-  PROJECTS.forEach(function (p) { p.scope.split(' — ').forEach(function (x) { if (caps.indexOf(x) < 0) caps.push(x); }); });
   var abCaps = document.getElementById('abCaps');
-  caps.forEach(function (x) { abCaps.appendChild(el('li', null, x)); });
+  ['Brand identity', 'Package & print', 'Content design', 'Character design',
+   'Graphic system', 'Web & digital design', 'Product & CMF design', 'AI visual production'].forEach(function (x) { abCaps.appendChild(el('li', null, x)); });
 })();
 </script>
 </body>
