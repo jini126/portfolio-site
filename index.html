@@ -254,11 +254,13 @@ var PROJECTS = [
       '또한 대형폐기물 배출 스티커, 수거 차량, 옥외 광고 등 시민의 일상과 맞닿는 다양한 접점으로 브랜드 아이덴티티를 확장해 온·오프라인을 아우르는 일관된 브랜드 경험을 설계했습니다.'],
     credits: [['Client', 'Cheongju City (via KONA I)'], ['Period', 'Feb. 2025'], ['Role', 'Brand Designer · Planning & Design']] },
   { title: 'GRANDEUR SMART CARD KEY', client: 'KONA I (Proposal)',
-    scope: 'Product design — CMF — Package', info: 'Product · Proposal · 2025', period: 'Apr. 2025', role: 'Planning & Design',
-    photos: ['images/grandeur-01.jpg'], pages: seq('grandeur', 6).slice(1), stripPages: 5,   // page 1 (the card close-up) is the cover; the viewer shows pages 2–6 (Figma 2026 · 1308:85415). All at 3840px
+    scope: 'Card design — Package', info: 'Card · Proposal · 2025', period: 'Apr. 2025', role: 'Planning & Design',
+    photos: ['images/grandeur-01.jpg?v=2'], pages: seq('grandeur', 6).slice(1).map(function (s) { return s + (/grandeur-06\.jpg$/.test(s) ? '?v=3' : '?v=2'); }), stripPages: 5,   // page 1 (the card close-up) is the cover; the viewer shows pages 2–6 (Figma 2026 · 1308:85415). All at 3840px
     showPhotos: true,   // shows its real pages even while SHOW_PHOTOS is false
-    overview: ['30대 후반 여성을 타겟으로 한 차 키 디자인 프로젝트입니다. 그랜저 고유의 파라메트릭 주얼 패턴을 미니멀하고 입체적으로 재해석해, 매일 지니고 싶은 프리미엄 스마트 카드 키로 완성했습니다.'],
-    credits: [['Client', 'KONA I (Proposal)'], ['Period', 'Apr. 2025 · 5 Days'], ['Role', 'Planning & Design · 100%']] },
+    overview: [
+      '30대 후반 여성을 타깃으로 한 스마트 카드 키 디자인 프로젝트입니다. 그랜저 고유의 파라메트릭 주얼 패턴을 기하학적인 면 분할과 입체적인 형태로 재해석해, 매일 지니고 싶은 프리미엄 스마트 카드 키로 디자인했습니다.',
+      '절제된 컬러와 섬세한 표면 질감, 간결한 인터페이스를 통해 그랜저의 고급스러운 아이덴티티를 담았습니다. 카드 키의 외관부터 패키지까지 일관된 디자인 언어를 적용해 차량에서 일상으로 이어지는 프리미엄 브랜드 경험을 설계했습니다.'],
+    credits: [['Client', 'KONA I (Proposal)'], ['Period', 'Apr. 2025'], ['Role', 'Planning & Design · 100%']] },
   { title: 'CHARACTER DESIGN', client: 'Buri & Onbit',
     scope: 'Character design — Goods — Emoticon', info: 'Character · Emoticon · Apr. 2023', period: 'Apr. 2023', role: 'Character Design',
     photos: ['images/card-buri-a.jpg'], pages: seq('buri', 2), stripPages: 2,
