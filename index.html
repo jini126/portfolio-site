@@ -255,7 +255,7 @@ var PROJECTS = [
     credits: [['Client', 'Cheongju City (via KONA I)'], ['Period', 'Feb. 2025'], ['Role', 'Brand Designer · Planning & Design']] },
   { title: 'GRANDEUR SMART CARD KEY', client: 'KONA I (Proposal)',
     scope: 'Card design — Package', info: 'Card · Proposal · 2025', period: 'Apr. 2025', role: 'Planning & Design',
-    photos: ['images/grandeur-01.jpg?v=2'], pages: seq('grandeur', 6).slice(1).map(function (s) { return s + (/grandeur-06\.jpg$/.test(s) ? '?v=3' : '?v=2'); }), stripPages: 5,   // page 1 (the card close-up) is the cover; the viewer shows pages 2–6 (Figma 2026 · 1308:85415). All at 3840px
+    photos: ['images/grandeur-01.jpg?v=4'], pages: seq('grandeur', 5).slice(1).map(function (s) { return s + '?v=4'; }), stripPages: 4,   // page 1 (the card close-up) is the cover; the viewer shows pages 2–5 (Figma 2026 · 1308:85415; the hand photo was dropped, grandeur-06.jpg is unused). All at 3840px
     showPhotos: true,   // shows its real pages even while SHOW_PHOTOS is false
     overview: [
       '30대 후반 여성을 타깃으로 한 스마트 카드 키 디자인 프로젝트입니다. 그랜저 고유의 파라메트릭 주얼 패턴을 기하학적인 면 분할과 입체적인 형태로 재해석해, 매일 지니고 싶은 프리미엄 스마트 카드 키로 디자인했습니다.',
