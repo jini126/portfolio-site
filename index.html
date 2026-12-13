@@ -39,7 +39,7 @@ button{font:inherit;color:inherit}
 .logo b,.logo span{font-weight:700}
 .logo small{align-self:flex-end;margin-left:12px;font-size:8px;font-weight:600;letter-spacing:.06em}
 .nav,.hlinks{display:flex;align-items:center;font-size:14px;text-transform:uppercase}
-.nav{gap:8px}.nav i{font-style:normal;line-height:1;transform:translateY(-3px)}
+.nav{gap:8px;grid-column:-2/-1;justify-self:end}.nav i{display:block;width:3px;height:3px;border-radius:50%;background:currentColor;font-size:0;transform:translateY(-.06em)}
 .hlinks{gap:18px}
 @media (max-width:760px){.header{grid-template-columns:auto auto;justify-content:space-between;height:64px}.logo{font-size:13px}.logo small{display:none}.hlinks{display:none}}
 
@@ -157,8 +157,7 @@ button{font:inherit;color:inherit}
 
 <header class="header">
   <a class="logo" href="#top" aria-label="Hyo Jin Park"><span>Hyo Jin Park</span></a>
-  <nav class="nav" aria-label="Primary"><a href="about.html">About</a></nav>
-  <div class="hlinks"><a href="mailto:099ca@naver.com">Email</a></div>
+  <nav class="nav" aria-label="Primary"><a href="about.html">About</a><i aria-hidden="true">·</i><a href="mailto:099ca@naver.com">Email</a></nav>
 </header>
 
 <section id="top" class="heroArt" aria-label="Hyo Jin Park"><canvas id="dotArt"></canvas></section>
