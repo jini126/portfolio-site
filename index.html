@@ -50,7 +50,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- Works ---------- */
 .works-title{margin:0 var(--pad);border-bottom:1px solid var(--ink);padding:0 0 12px;display:flex;gap:28px;align-items:flex-start;font-size:13px;letter-spacing:.01em;line-height:1.2}
-/* category tabs (BRANDING  CHARACTER): the open one is black, the other grey; same size as the old SELECTED WORKS title */
+/* category tabs (ALL  BRANDING  CHARACTER): the open one is black, the others grey; same size as the old SELECTED WORKS title */
 .wTab{all:unset;cursor:pointer;color:var(--mute);transition:color .2s}
 .wTab:hover,.wTab.on{color:var(--ink-strong)}
 .wTab:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
@@ -166,7 +166,7 @@ button{font:inherit;color:inherit}
 <section id="top" class="heroArt" aria-label="Hyo Jin Park"><canvas id="dotArt"></canvas></section>
 
 <section id="works" aria-label="Selected works">
-  <div class="works-title" role="tablist" aria-label="Category"><button type="button" class="wTab on" role="tab" aria-selected="true" data-cat="branding">BRANDING</button><button type="button" class="wTab" role="tab" aria-selected="false" data-cat="character">CHARACTER</button></div>
+  <div class="works-title" role="tablist" aria-label="Category"><button type="button" class="wTab on" role="tab" aria-selected="true" data-cat="all">ALL</button><button type="button" class="wTab" role="tab" aria-selected="false" data-cat="branding">BRANDING</button><button type="button" class="wTab" role="tab" aria-selected="false" data-cat="character">CHARACTER</button></div>
   <div id="workList"></div>
 </section>
 
@@ -339,20 +339,23 @@ var PROJECTS = [
     slides.forEach(function (sl) { sl.addEventListener('click', opener); });
   });
 
-  // category tabs: show only that category's projects; #character in the address opens on Character
+  // category tabs: ALL (default) shows every project, the others only theirs; #branding / #character in the address open that tab
   var tabs = [].slice.call(document.querySelectorAll('.wTab'));
+  var curCat = 'all';
   function setCat(c) {
+    curCat = c;
     tabs.forEach(function (t) { var on = t.dataset.cat === c; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
-    [].slice.call(list.children).forEach(function (a) { a.hidden = a.dataset.cat !== c; });
+    [].slice.call(list.children).forEach(function (a) { a.hidden = c !== 'all' && a.dataset.cat !== c; });
     window.dispatchEvent(new Event('resize'));   // re-mark the photo cut off by the screen edge
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () {
     setCat(t.dataset.cat);
-    if (history.replaceState) history.replaceState(null, '', t.dataset.cat === 'branding' ? location.pathname : '#' + t.dataset.cat);
+    if (history.replaceState) history.replaceState(null, '', t.dataset.cat === 'all' ? location.pathname : '#' + t.dataset.cat);
   }); });
-  setCat(location.hash === '#character' ? 'character' : 'branding');
-  // "Next project" stays inside the open project's category (a category of one goes on to the next project overall)
+  setCat(location.hash === '#character' ? 'character' : location.hash === '#branding' ? 'branding' : 'all');
+  // "Next project": on ALL it goes through every project; on a category tab it stays inside that category (a category of one goes on to the next project overall)
   function nextIndex(i) {
+    if (curCat === 'all') return (i + 1) % PROJECTS.length;
     for (var k = 1; k < PROJECTS.length; k++) { var j = (i + k) % PROJECTS.length; if (PROJECTS[j].cat === PROJECTS[i].cat) return j; }
     return (i + 1) % PROJECTS.length;
   }
