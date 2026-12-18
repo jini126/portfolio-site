@@ -98,12 +98,12 @@ button{font:inherit;color:inherit}
 .abLead{margin:0;max-width:930px;font-size:clamp(18px,1.5625vw,30px);line-height:1.25;text-transform:uppercase;margin-top:-.2em}
 .abKo{margin:20px 0 0;max-width:930px;font-size:13px;line-height:1.7;color:var(--mute)}
 .abList{list-style:none;margin:0;padding:0;font-size:12px;line-height:19.8px;text-transform:uppercase}
-.abList li{display:grid;grid-template-columns:clamp(110px,10vw,180px) minmax(0,1fr) minmax(0,1fr);gap:4px 24px;padding:10px 0;border-top:1px solid var(--line-soft)}
-.abList li:last-child{border-bottom:1px solid var(--line-soft)}
+.abList li{display:grid;grid-template-columns:clamp(110px,10vw,180px) minmax(0,1fr) minmax(0,1fr);gap:4px 24px;padding:8px 0}   /* no rules between rows: spacing only, like Capabilities */
+.abList li:hover b{text-decoration:underline;text-underline-offset:3px}
 .abList .yr{color:var(--mute)}
 .abList b{color:var(--ink-strong);font-weight:700}
 .abLabel small{display:block;margin-top:6px;font-weight:400;color:var(--mute)}
-.abCaps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:6px 24px;font-size:12px;line-height:19.8px;text-transform:uppercase}
+.abCaps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(max-content,clamp(110px,10vw,180px)) minmax(0,1fr);   /* 2nd column starts where the project names do (same first column as .abList) */grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:6px 24px;font-size:12px;line-height:19.8px;text-transform:uppercase}
 .abTags{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:12px;line-height:19.8px;text-transform:uppercase}
 .abMail{font-size:12px;line-height:19.8px;text-transform:uppercase}
 
@@ -147,19 +147,13 @@ button{font:inherit;color:inherit}
 </header>
 
 <section id="about" class="about" aria-label="About">
-  <div class="works-title"><h2>ABOUT<i aria-hidden="true"></i></h2></div>
+  <div class="works-title"><h2>ABOUT</h2></div>
   <div class="abRow">
     <span class="abLabel">Park Hyo Jin<small>Brand Designer</small></span>
     <div>
       <p class="abLead">I design brand identities and bring them to life across touchpoints.</p>
       <p class="abKo">브랜드의 본질을 시각 언어로 구체화하고, 다양한 접점에서 일관된 브랜드 경험을 설계합니다. 아이덴티티 개발부터 패키지, 디지털 콘텐츠, 웹 디자인까지 브랜드의 구축과 확장, 지속적인 운영을 아우르는 디자인을 전개합니다.</p>
     </div>
-  </div>
-  <div class="abRow">
-    <span class="abLabel">Experience</span>
-    <ul class="abList">
-      <li><span class="yr">Sep. 2023 – Present</span><b>KONA I</b><span>Brand Designer</span></li>
-    </ul>
   </div>
   <div class="abRow">
     <span class="abLabel">Selected Projects</span>
@@ -215,7 +209,8 @@ var PROJECTS = [
    ['2023 – Present', 'KONA I', 'Corporate'],
    ['Feb. 2025', 'Saerogochim', 'Identity'],
    ['Apr. 2025', 'Grandeur Smart Card Key', 'Product'],
-   ['Apr. 2023', 'Buri & Onbit', 'Character']].forEach(function (r) {
+   ['Apr. 2023', 'Buri & Onbit', 'Character'],
+   ['2022 – 2023', 'Emoticon', 'Character']].forEach(function (r) {
     var li = el('li');
     li.appendChild(el('span', 'yr', r[0]));
     li.appendChild(el('b', null, r[1]));
