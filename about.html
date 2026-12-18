@@ -92,7 +92,8 @@ button{font:inherit;color:inherit}
 
 /* ---------- About ---------- */
 .about{padding-bottom:110px}
-.about .works-title{padding-top:40px}
+.about .works-title{margin:0 var(--pad);padding:40px 0 12px}   /* same as the main page tabs: the rule stops at the page margins, 12px under the text */
+.about .works-title h2{color:var(--ink-strong)}   /* same black as the open tab (ALL) */
 .abRow{display:grid;grid-template-columns:clamp(150px,16.7vw,240px) minmax(0,1fr);gap:8px 24px;padding:70px var(--pad) 0}
 .abLabel{font-size:13px;font-weight:700;line-height:1.2;color:var(--ink-strong);text-transform:uppercase}
 .abLead{margin:0;max-width:930px;font-size:clamp(18px,1.5625vw,30px);line-height:1.25;text-transform:uppercase;margin-top:-.2em}
