@@ -49,9 +49,12 @@ button{font:inherit;color:inherit}
 .heroArt canvas{display:block;width:100%;height:100%}
 
 /* ---------- Works ---------- */
-.works-title{margin:0 var(--pad);border-bottom:1px solid var(--ink);padding:0 0 12px;display:flex;gap:12px;align-items:flex-start;font-size:13px;letter-spacing:.01em;line-height:1.2}
-.works-title h2{margin:0;font:inherit;display:inline-flex;gap:4px;align-items:flex-start}
-.works-title span{color:var(--mute)}
+.works-title{margin:0 var(--pad);border-bottom:1px solid var(--ink);padding:0 0 12px;display:flex;gap:28px;align-items:flex-start;font-size:13px;letter-spacing:.01em;line-height:1.2}
+/* category tabs (BRANDING  CHARACTER): the open one is black, the other grey; same size as the old SELECTED WORKS title */
+.wTab{all:unset;cursor:pointer;color:var(--mute);transition:color .2s}
+.wTab:hover,.wTab.on{color:var(--ink-strong)}
+.wTab:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.wk[hidden]{display:none}
 
 /* Project block — Figma: 100px top/bottom, info row, 51px gap, strip */
 .wk{padding-top:100px}
@@ -163,7 +166,7 @@ button{font:inherit;color:inherit}
 <section id="top" class="heroArt" aria-label="Hyo Jin Park"><canvas id="dotArt"></canvas></section>
 
 <section id="works" aria-label="Selected works">
-  <div class="works-title"><h2>SELECTED WORKS</h2><span id="workCount"></span></div>
+  <div class="works-title" role="tablist" aria-label="Category"><button type="button" class="wTab on" role="tab" aria-selected="true" data-cat="branding">BRANDING</button><button type="button" class="wTab" role="tab" aria-selected="false" data-cat="character">CHARACTER</button></div>
   <div id="workList"></div>
 </section>
 
@@ -223,7 +226,7 @@ function seq(prefix, n) {
   return out;
 }
 var PROJECTS = [
-  { title: 'THE HANOK HERITAGE', client: 'The Hanok Heritage',
+  { title: 'THE HANOK HERITAGE', cat: 'branding', client: 'The Hanok Heritage',
     scope: 'Brand renewal — Package — Print — Digital — SNS', info: 'Branding · Hotel · 2024 – Present', period: '2024 – Present', role: 'Planning & Design',
     photos: ['images/hanok-01.jpg'], stripPages: 6,
     film: 'images/hanok-film.mp4',   // the brand film opens the viewer; pages 2–17 and the Ritual Day phone film follow (page 1, the aerial photo, stays only as the cover on the main page)
@@ -238,12 +241,12 @@ var PROJECTS = [
       '디자인은 한옥의 건축적 요소에서 출발합니다. 전통 창호의 기하학적 구조를 현대적인 조형 언어로 재해석하고, 심볼에서 파생된 모듈을 패턴으로 발전시켜 패키지와 공간 사인 등 다양한 브랜드 접점으로 확장했습니다.',
       '디지털 영역에서는 브랜드 고유의 미감을 전달하는 SNS 콘텐츠 디자인 시스템과 지속적인 운영을 고려한 모듈형 웹 레이아웃을 설계했습니다. 이를 통해 물리적 공간부터 디지털 환경까지 더한옥헤리티지만의 일관된 브랜드 경험을 구축하고 확장해 나가고 있습니다.'],
     credits: [['Client', 'The Hanok Heritage'], ['Period', '2024 – Present'], ['Role', 'Brand Designer · Planning & Design'], ['Motion', 'Claude, Higgsfield']] },
-  { title: 'KONA I', client: 'KONA I',
+  { title: 'KONA I', cat: 'branding', client: 'KONA I',
     scope: 'Card — SNS — Email — Print — App promotion', info: 'Branding · In-house · 2023 – Present', period: '2023 – Present', role: 'Planning & Design',
     photos: ['images/card-kona.jpg'], pages: seq('kona', 8), stripPages: 7,
     overview: ['코나아이의 브랜드 아이덴티티를 기반으로 온·오프라인 접점을 잇는 통합 브랜드 디자인을 전개했습니다. 인스타그램 콘텐츠와 이메일, 사내 포스터, 실물 카드까지 브랜드 메시지가 일관되게 전달되도록 시각 자산을 확장했습니다.'],
     credits: [['Client', 'KONA I'], ['Period', '2023 – Present'], ['Role', 'Brand Designer · Planning & Design']] },
-  { title: 'SAEROGOCHIM', client: 'Cheongju City (via KONA I)',
+  { title: 'SAEROGOCHIM', cat: 'branding', client: 'Cheongju City (via KONA I)',
     scope: 'Branding — App — Graphic system', info: 'Branding · In-house · 2025', period: 'Feb. 2025', role: 'Planning & Design',
     photos: ['images/saero-01.jpg?v=2'], pages: seq('saero', 6).slice(1).map(function (s) { return /saero-02\.jpg$/.test(s) ? 'images/saero-logo-loop.mp4?v=3' : /saero-05\.jpg$/.test(s) ? 'images/saero-keygraphics-loop.mp4?v=4' : /saero-06\.jpg$/.test(s) ? s + '?v=3' : s + '?v=2'; }), stripPages: 5,   // page 1 (the truck) is the cover; the viewer shows pages 2–6 (Figma 2026 · 1301:18727); page 2 is the logo motion (line trace), page 5 the key graphics taking turns; both loop like a GIF. All at 3840px; ?v=2 skips the old 1920px copies in caches
     showPhotos: true,   // shows its real pages even while SHOW_PHOTOS is false
@@ -252,7 +255,7 @@ var PROJECTS = [
       '‘버리는 습관을 새로고침’이라는 브랜드 메시지를 바탕으로, 순환을 상징하는 화살표를 활용해 브랜드 아이덴티티를 구축했습니다. 워드마크의 조형적 특징을 앱 아이콘과 키 그래픽으로 확장하여 플랫폼의 다양한 기능을 일관된 시각 언어로 표현했습니다.',
       '또한 대형폐기물 배출 스티커, 수거 차량, 옥외 광고 등 시민의 일상과 맞닿는 다양한 접점으로 브랜드 아이덴티티를 확장해 온·오프라인을 아우르는 일관된 브랜드 경험을 설계했습니다.'],
     credits: [['Client', 'Cheongju City (via KONA I)'], ['Period', 'Feb. 2025'], ['Role', 'Brand Designer · Planning & Design'], ['Motion', 'Claude']] },
-  { title: 'GRANDEUR SMART CARD KEY', client: 'KONA I (Proposal)',
+  { title: 'GRANDEUR SMART CARD KEY', cat: 'branding', client: 'KONA I (Proposal)',
     scope: 'Card design — Package', info: 'Card · Proposal · 2025', period: 'Apr. 2025', role: 'Planning & Design',
     photos: ['images/grandeur-01.jpg?v=4'], pages: seq('grandeur', 5).slice(1).map(function (s) { return s + '?v=4'; }), stripPages: 4,   // page 1 (the card close-up) is the cover; the viewer shows pages 2–5 (Figma 2026 · 1308:85415; the hand photo was dropped, grandeur-06.jpg is unused). All at 3840px
     showPhotos: true,   // shows its real pages even while SHOW_PHOTOS is false
@@ -260,11 +263,14 @@ var PROJECTS = [
       '30대 후반 여성을 타깃으로 한 스마트 카드 키 디자인 프로젝트입니다. 그랜저 고유의 파라메트릭 주얼 패턴을 기하학적인 면 분할과 입체적인 형태로 재해석해, 매일 지니고 싶은 프리미엄 스마트 카드 키로 디자인했습니다.',
       '절제된 컬러와 섬세한 표면 질감, 간결한 인터페이스를 통해 그랜저의 고급스러운 아이덴티티를 담았습니다. 카드 키의 외관부터 패키지까지 일관된 디자인 언어를 적용해 차량에서 일상으로 이어지는 프리미엄 브랜드 경험을 설계했습니다.'],
     credits: [['Client', 'KONA I (Proposal)'], ['Period', 'Apr. 2025'], ['Role', 'Planning & Design · 100%']] },
-  { title: 'CHARACTER DESIGN', client: 'Buri & Onbit',
-    scope: 'Character design — Goods — Emoticon', info: 'Character · Emoticon · Apr. 2023', period: 'Apr. 2023', role: 'Character Design',
-    photos: ['images/card-buri-a.jpg'], pages: seq('buri', 2), stripPages: 2,
-    overview: ['포항 국제 불빛축제의 정체성을 담아 불과 빛을 모티프로 캐릭터를 개발하고, 다양한 매체와 굿즈로 확장할 수 있도록 디자인했습니다.'],
-    credits: [['Project', 'Buri & Onbit'], ['Period', 'Apr. 2023 · 1 Week'], ['Role', 'Planning & Design · 100%']] }
+  { title: 'BURI & ONBIT', cat: 'character', client: 'Pohang Fireworks Festival (Competition)',
+    scope: 'Character design — Goods — SNS — Signage', info: 'Character · Competition · 2023', period: 'Apr. 2023', role: 'Planning & Design',
+    photos: ['images/buri-01.jpg?v=2'], pages: ['images/buri-02.jpg?v=2', 'images/buri-03.mp4', 'images/buri-04.mp4?v=3'], stripPages: 3,   // page 1 (the goods flat lay) is the cover; the viewer shows pages 2–4 (Figma 2026 · 1363:95113). Page 3 (three Instagram posts) and page 4 (poster + sign) are films with the Higgsfield clips in place; they loop like a GIF. All at 3840px; ?v=2 skips the old placeholder copies
+    showPhotos: true,   // shows its real pages even while SHOW_PHOTOS is false
+    overview: [
+      '포항국제불빛축제의 정체성을 담아 불과 빛을 모티프로 캐릭터 ‘부리’와 ‘온빛’을 개발했습니다. 친근한 조형과 선명한 컬러를 통해 축제의 활기찬 분위기와 캐릭터별 개성을 표현했습니다.',
+      '2D 캐릭터를 3D 모델링으로 구현하고, AI를 활용한 모션 콘텐츠로 확장했습니다. 또한 굿즈, SNS 콘텐츠, 옥외 광고 및 안내 사인 등 다양한 매체에 적용해 일관된 브랜드 경험을 설계했습니다.'],
+    credits: [['Client', 'Pohang Fireworks Festival (Competition)'], ['Period', 'Apr. 2023'], ['Role', 'Planning & Design · 100%'], ['Motion', 'Claude, Higgsfield']] }
 ];
 
 /* ---------- Works list, thumbnail strips, full-screen viewer ---------- */
@@ -273,7 +279,6 @@ var PROJECTS = [
   var viewer = document.getElementById('viewer'), revealIO = null;
   var current = 0, lastOpener = null;
   var pad2 = function (n) { return n < 10 ? '0' + n : '' + n; };
-  document.getElementById('workCount').textContent = '(' + pad2(PROJECTS.length) + ')';
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -283,7 +288,7 @@ var PROJECTS = [
   }
 
   PROJECTS.forEach(function (p, i) {
-    var wk = el('article', 'wk'); wk.setAttribute('aria-label', p.title);
+    var wk = el('article', 'wk'); wk.setAttribute('aria-label', p.title); wk.dataset.cat = p.cat;
 
     var top = el('div', 'wkTop');
     var name = el('button', 'wkName', p.title); name.type = 'button';
@@ -334,6 +339,24 @@ var PROJECTS = [
     slides.forEach(function (sl) { sl.addEventListener('click', opener); });
   });
 
+  // category tabs: show only that category's projects; #character in the address opens on Character
+  var tabs = [].slice.call(document.querySelectorAll('.wTab'));
+  function setCat(c) {
+    tabs.forEach(function (t) { var on = t.dataset.cat === c; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    [].slice.call(list.children).forEach(function (a) { a.hidden = a.dataset.cat !== c; });
+    window.dispatchEvent(new Event('resize'));   // re-mark the photo cut off by the screen edge
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () {
+    setCat(t.dataset.cat);
+    if (history.replaceState) history.replaceState(null, '', t.dataset.cat === 'branding' ? location.pathname : '#' + t.dataset.cat);
+  }); });
+  setCat(location.hash === '#character' ? 'character' : 'branding');
+  // "Next project" stays inside the open project's category (a category of one goes on to the next project overall)
+  function nextIndex(i) {
+    for (var k = 1; k < PROJECTS.length; k++) { var j = (i + k) % PROJECTS.length; if (PROJECTS[j].cat === PROJECTS[i].cat) return j; }
+    return (i + 1) % PROJECTS.length;
+  }
+
   // a page is a photo, or an .mp4 that plays by itself, silent, on a loop (like a GIF, but sharper)
   // phones can't decode several 4K films on one page: there they get the 1920px copies (-m.mp4),
   // and every film only plays while it is on screen
@@ -350,7 +373,7 @@ var PROJECTS = [
   function media(src, alt) {
     if (/\.mp4(\?|$)/i.test(src)) {
       var io = filmObserver();
-      if (window.matchMedia && matchMedia('(max-width: 900px)').matches && /(saero-logo-loop|saero-keygraphics-loop|hanok-membership-gold)\.mp4/.test(src)) src = src.replace(/\.mp4/, '-m.mp4');
+      if (window.matchMedia && matchMedia('(max-width: 900px)').matches && /(saero-logo-loop|saero-keygraphics-loop|hanok-membership-gold|buri-03|buri-04)\.mp4/.test(src)) src = src.replace(/\.mp4/, '-m.mp4');
       var v = el('video'); v.src = src; v.muted = true; v.loop = true; v.autoplay = !io; v.playsInline = true;
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('preload', 'metadata');
       v.setAttribute('aria-label', alt); v.disablePictureInPicture = true;
@@ -368,7 +391,7 @@ var PROJECTS = [
   function open(i, from) {
     current = i;
     if (from) lastOpener = from;
-    var p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
+    var p = PROJECTS[i], next = PROJECTS[nextIndex(i)];
     document.getElementById('vName').textContent = p.title;
     document.getElementById('vTitle').textContent = p.title;
     document.getElementById('vNextName').textContent = next.title + ' →';
@@ -427,7 +450,7 @@ var PROJECTS = [
   }
   window.addEventListener('popstate', function () { if (viewer.classList.contains('open')) hide(); });
   document.getElementById('vClose').addEventListener('click', close);
-  document.getElementById('vNext').addEventListener('click', function () { open((current + 1) % PROJECTS.length); });
+  document.getElementById('vNext').addEventListener('click', function () { open(nextIndex(current)); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && viewer.classList.contains('open')) close(); });
 })();
 </script>
