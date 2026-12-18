@@ -273,7 +273,7 @@ var PROJECTS = [
     credits: [['Client', 'Pohang Fireworks Festival (Competition)'], ['Period', 'Apr. 2023'], ['Role', 'Planning & Design · 100%'], ['Motion', 'Claude, Higgsfield']] },
   { title: 'EMOTICON', cat: 'character', client: 'Kakao Emoticon',
     scope: 'Character — Emoticon', info: 'Character · Emoticon · 2022', period: 'Sep. 2022', role: 'Planning & Design',
-    photos: ['images/macho-01.mp4?v=2'], pages: ['images/macho-01.mp4?v=2'], stripPages: 0, noHero: true,   // one page (Figma 2026 · 1367:96493, exported 2x) with all 24 emoticons animated in the phone grid: it is the cover on the main list, and the viewer skips the big top photo so it isn't shown twice
+    photos: ['images/macho-01.mp4?v=2'], pages: ['images/macho-01.mp4?v=2', 'images/hyoki-01.mp4'], stripPages: 1, noHero: true,   // page 2: 대충사로 효키토끼 (Figma 더한옥 홈페이지_hj · 355:51, exported 2x), the four chat stickers animated with the Kakao store files. Page 1: one page (Figma 2026 · 1367:96493, exported 2x) with all 24 emoticons animated in the phone grid: it is the cover on the main list, and the viewer skips the big top photo so it isn't shown twice
     showPhotos: true,   // shows its real pages even while SHOW_PHOTOS is false
     overview: ['타깃과 콘셉트를 설정해 캐릭터를 디자인하고, 각 캐릭터의 성격과 개성이 드러나는 모션을 제작했습니다. 일상 속 다양한 감정과 상황을 재치 있게 표현하며, 공감과 재미를 전달하는 이모티콘을 제작했습니다.'],
     credits: [['Client', 'Kakao Emoticon'], ['Period', 'Sep. 2022'], ['Role', 'Planning & Design · 100%']] }
@@ -382,7 +382,7 @@ var PROJECTS = [
   function media(src, alt) {
     if (/\.mp4(\?|$)/i.test(src)) {
       var io = filmObserver();
-      if (window.matchMedia && matchMedia('(max-width: 900px)').matches && /(saero-logo-loop|saero-keygraphics-loop|hanok-membership-gold|buri-03|buri-04|macho-01)\.mp4/.test(src)) src = src.replace(/\.mp4/, '-m.mp4');
+      if (window.matchMedia && matchMedia('(max-width: 900px)').matches && /(saero-logo-loop|saero-keygraphics-loop|hanok-membership-gold|buri-03|buri-04|macho-01|hyoki-01)\.mp4/.test(src)) src = src.replace(/\.mp4/, '-m.mp4');
       var v = el('video'); v.src = src; v.muted = true; v.loop = true; v.autoplay = !io; v.playsInline = true;
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('preload', 'metadata');
       v.setAttribute('aria-label', alt); v.disablePictureInPicture = true;
