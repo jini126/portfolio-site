@@ -137,7 +137,8 @@ button{font:inherit;color:inherit}
 .nextp span{font-size:28px}
 
 @media (max-width:760px){.wkTop{grid-template-columns:1fr}.slide{flex-basis:72vw}
-  .abRow{grid-template-columns:1fr;padding-top:48px}.abList li{grid-template-columns:1fr}.abCaps{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
+  .abRow{grid-template-columns:1fr;padding-top:48px}.abList li{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;padding:7px 0}.abList li b{grid-column:1;grid-row:1}.abList li .yr{grid-column:2;grid-row:1;text-align:right}.abList li span:last-child:not(.yr){display:none}   /* phone: name left, year right, field hidden */
+  .abCaps{grid-template-columns:repeat(2,minmax(0,1fr))}}   /* phone: capabilities stay in two columns */
 </style>
 </head>
 <body>
