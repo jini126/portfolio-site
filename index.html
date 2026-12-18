@@ -209,7 +209,7 @@ button{font:inherit;color:inherit}
 <script>
 /* =====================================================================
    PROJECTS — edit everything about the work list here.
-   photos    : big photos shown first in the strip (cropped to fill the tile); photos[0] is also the big top photo in the viewer
+   photos    : big photos shown first in the strip (cropped to fill the tile); photos[0] is also the big top photo in the viewer (unless noHero: true)
    pages     : the project's images, in order (strip + viewer)
    stripPages: how many of those pages also appear in the strip
    overview  : paragraphs next to the title in the viewer
@@ -273,9 +273,9 @@ var PROJECTS = [
     credits: [['Client', 'Pohang Fireworks Festival (Competition)'], ['Period', 'Apr. 2023'], ['Role', 'Planning & Design · 100%'], ['Motion', 'Claude, Higgsfield']] },
   { title: 'EMOTICON', cat: 'character', client: 'Kakao Emoticon',
     scope: 'Character — Emoticon', info: 'Character · Emoticon · 2022', period: 'Sep. 2022', role: 'Planning & Design',
-    photos: ['images/macho-01.mp4?v=2'], pages: ['images/macho-01.mp4?v=2'], stripPages: 0,   // one page (Figma 2026 · 1367:96493, exported 2x): all 24 emoticons animate in the phone grid; the cover and the viewer share the same film
+    photos: ['images/macho-01.mp4?v=2'], pages: ['images/macho-01.mp4?v=2'], stripPages: 0, noHero: true,   // one page (Figma 2026 · 1367:96493, exported 2x) with all 24 emoticons animated in the phone grid: it is the cover on the main list, and the viewer skips the big top photo so it isn't shown twice
     showPhotos: true,   // shows its real pages even while SHOW_PHOTOS is false
-    overview: ['작고 귀여운 햄스터에 터프한 ‘마초’ 콘셉트를 결합하여, 일상 속 강렬한 감정을 과장된 액션과 위트로 표현하는 이모티콘을 디자인했습니다.'],
+    overview: ['타깃과 콘셉트를 설정해 캐릭터를 디자인하고, 각 캐릭터의 성격과 개성이 드러나는 모션을 제작했습니다. 일상 속 다양한 감정과 상황을 재치 있게 표현하며, 공감과 재미를 전달하는 이모티콘을 제작했습니다.'],
     credits: [['Client', 'Kakao Emoticon'], ['Period', 'Sep. 2022'], ['Role', 'Planning & Design · 100%']] }
 ];
 
@@ -407,7 +407,7 @@ var PROJECTS = [
     viewer.setAttribute('aria-label', p.title);
 
     var hero = document.getElementById('vHero'); hero.innerHTML = '';
-    hero.appendChild(img(p.film || p.photos[0], p.title));
+    if (!p.noHero) hero.appendChild(img(p.film || p.photos[0], p.title));   // noHero: the project's cover is also its only page, so the viewer doesn't repeat it on top
 
     // text under the big photo: OVERVIEW, then the paragraphs
     var text = document.getElementById('vText'); text.innerHTML = '';
