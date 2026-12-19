@@ -462,6 +462,16 @@ var PROJECTS = [
   document.getElementById('vClose').addEventListener('click', close);
   document.getElementById('vNext').addEventListener('click', function () { open(nextIndex(current)); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && viewer.classList.contains('open')) close(); });
+
+  // a project's address opens it straight away: #the-hanok-heritage, #kona-i, #emoticon … (the About list links here)
+  function slug(t) { return t.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  var want = decodeURIComponent(location.hash.slice(1));
+  if (want) PROJECTS.forEach(function (p, i) {
+    if (slug(p.title) !== want) return;
+    var card = list.children[i];
+    if (card && card.scrollIntoView) card.scrollIntoView({ block: 'start' });   // closing the viewer leaves you at that project
+    open(i, card && card.querySelector('.wkName'));
+  });
 })();
 </script>
 <script>

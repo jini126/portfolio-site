@@ -100,7 +100,10 @@ button{font:inherit;color:inherit}
 .abKo{margin:20px 0 0;max-width:930px;font-size:13px;line-height:1.7;color:var(--mute)}
 .abList{list-style:none;margin:0;padding:0;font-size:12px;line-height:19.8px;text-transform:uppercase}
 .abList li{display:grid;grid-template-columns:clamp(110px,10vw,180px) minmax(0,1fr) minmax(0,1fr);gap:4px 24px;padding:8px 0}   /* no rules between rows: spacing only, like Capabilities */
-.abList li:hover b{text-decoration:underline;text-underline-offset:3px}
+.abList a{color:inherit;text-decoration:none;display:inline-flex;align-items:baseline;gap:6px;justify-self:start}   /* each project name links to it on the main page */
+.abList a .arr{opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s;font-weight:400}
+.abList a:hover b,.abList a:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+.abList a:hover .arr,.abList a:focus-visible .arr{opacity:1;transform:none}
 .abList .yr{color:var(--mute)}
 .abList b{color:var(--ink-strong);font-weight:700}
 .abLabel small{display:block;margin-top:6px;font-weight:400;color:var(--mute)}
@@ -137,7 +140,7 @@ button{font:inherit;color:inherit}
 .nextp span{font-size:28px}
 
 @media (max-width:760px){.wkTop{grid-template-columns:1fr}.slide{flex-basis:72vw}
-  .abRow{grid-template-columns:1fr;padding-top:48px}.abList li{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;padding:7px 0}.abList li b{grid-column:1;grid-row:1}.abList li .yr{grid-column:2;grid-row:1;text-align:right}.abList li span:last-child:not(.yr){display:none}   /* phone: name left, year right, field hidden */
+  .abRow{grid-template-columns:1fr;padding-top:48px}.abList li{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;padding:7px 0}.abList li > a{grid-column:1;grid-row:1}.abList li .yr{grid-column:2;grid-row:1;text-align:right}.abList li > span:last-child:not(.yr){display:none}   /* phone: name left, year right, field hidden */
   .abCaps{grid-template-columns:repeat(2,minmax(0,1fr))}}   /* phone: capabilities stay in two columns */
 </style>
 </head>
@@ -215,7 +218,9 @@ var PROJECTS = [
    ['2022 – 2023', 'Emoticon', 'Character']].forEach(function (r) {
     var li = el('li');
     li.appendChild(el('span', 'yr', r[0]));
-    li.appendChild(el('b', null, r[1]));
+    var a = el('a'); a.href = 'index.html#' + r[1].toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    a.appendChild(el('b', null, r[1])); var ar = el('span', 'arr', '→'); ar.setAttribute('aria-hidden', 'true'); a.appendChild(ar);
+    li.appendChild(a);
     li.appendChild(el('span', null, r[2]));
     abList.appendChild(li);
   });
