@@ -244,7 +244,7 @@ var PROJECTS = [
     credits: [['Client', 'The Hanok Heritage (via KONA I)'], ['Period', '2024 – Present'], ['Role', 'Brand Designer · Planning & Design'], ['Motion', 'Claude, Higgsfield']] },
   { title: 'KONA I', cat: 'branding', client: 'KONA I',
     scope: 'Card — Digital', info: 'Branding · In-house · 2023 – Present', period: '2023 – Present', role: 'Planning & Design',
-    photos: ['images/card-kona.jpg'], pages: ['images/kona-02.mp4', 'images/kona-03.jpg?v=2', 'images/kona-04.jpg?v=2', 'images/kona-05.mp4?v=3'], stripPages: 4, showPhotos: true,   // four pages (Figma 더한옥 홈페이지_hj · 384:4545, exported 2x; the cover page is left out, the building photo opens the viewer): corporate card (Higgsfield motion), Instagram, pre-boarding message, season's greetings email (the ornaments drop onto the tree, Claude motion). ?v=2 skips the old 1280px copies
+    photos: ['images/card-kona.jpg'], pages: ['images/kona-02.mp4', 'images/kona-03.jpg?v=2', 'images/kona-04.mp4', 'images/kona-05.mp4?v=3'], stripPages: 4, showPhotos: true,   // four pages (Figma 더한옥 홈페이지_hj · 384:4545, exported 2x; the cover page is left out, the building photo opens the viewer): corporate card (Higgsfield motion), Instagram, pre-boarding message (the welcome card grows from 1 to 15 members, Claude motion), season's greetings email (the ornaments drop onto the tree, Claude motion). ?v=2 skips the old 1280px copies
     overview: ['코나아이의 브랜드 아이덴티티를 기반으로 온·오프라인을 아우르는 브랜드 디자인을 전개했습니다. 법인카드, 인스타그램 콘텐츠, 신규 입사자를 위한 프리보딩 메시지, 해외 고객사를 위한 시즌 그리팅 등 다양한 접점으로 브랜드 경험을 확장했습니다.', '코나아이의 도형 그래픽과 레드 컬러를 중심으로 매체별 목적과 타깃에 맞게 시각적 표현을 발전시키고, 일관된 브랜드 이미지가 전달되도록 디자인했습니다.'],
     credits: [['Client', 'KONA I'], ['Period', '2023 – Present'], ['Role', 'Brand Designer · Planning & Design'], ['Motion', 'Claude, Higgsfield']] },
   { title: 'SAEROGOCHIM', cat: 'branding', client: 'Cheongju City (via KONA I)',
@@ -383,7 +383,7 @@ var PROJECTS = [
   function media(src, alt) {
     if (/\.mp4(\?|$)/i.test(src)) {
       var io = filmObserver();
-      if (window.matchMedia && matchMedia('(max-width: 900px)').matches && /(saero-logo-loop|saero-keygraphics-loop|hanok-membership-gold|buri-03|buri-04|macho-01|hyoki-01|rockham-01|kona-02|kona-05)\.mp4/.test(src)) src = src.replace(/\.mp4/, '-m.mp4');
+      if (window.matchMedia && matchMedia('(max-width: 900px)').matches && /(saero-logo-loop|saero-keygraphics-loop|hanok-membership-gold|buri-03|buri-04|macho-01|hyoki-01|rockham-01|kona-02|kona-04|kona-05)\.mp4/.test(src)) src = src.replace(/\.mp4/, '-m.mp4');
       var v = el('video'); v.src = src; v.muted = true; v.loop = true; v.autoplay = !io; v.playsInline = true;
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('preload', 'metadata');
       v.setAttribute('aria-label', alt); v.disablePictureInPicture = true;
